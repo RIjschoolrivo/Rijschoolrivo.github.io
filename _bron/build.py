@@ -14,7 +14,7 @@ PAK=[('RIVO Start',20,1925,'Een goede basis om te beginnen met rijlessen.'),
 ('RIVO Groei',30,2559,'Voor leerlingen die hun rijvaardigheid verder willen ontwikkelen.'),
 ('RIVO Plus',35,2869,'Voor leerlingen die een goede balans zoeken tussen voldoende oefentijd en persoonlijke begeleiding.'),
 ('RIVO Compleet',40,3179,'Een uitgebreid pakket voor leerlingen die zich goed willen voorbereiden op het praktijkexamen.'),
-('RIVO Premium',50,None,'Voor leerlingen die extra veel oefentijd en begeleiding willen.')]
+('RIVO Premium',50,3799,'Voor leerlingen die extra veel oefentijd en begeleiding willen.')]
 POPULAIR='RIVO Plus'
 STAD=['Amsterdam','Amstelveen','Zaandam','Diemen','Landsmeer']
 sl=lambda s:f'rijschool-{s.lower()}.html'
@@ -57,7 +57,7 @@ def paks():
     for m,n,p,d in PAK:
         top=m==POPULAIR
         prijs=f'<p class="prijs">{eur(p)}</p><p class="voor">{eur(n*70+590-p)} voordeel</p>' if p else '<p class="prijs vraag">Prijs op aanvraag</p>'
-        r+=(f'<article{" class=top" if top else ""}>'+('<p class="label">POPULAIRSTE KEUZE</p>' if top else '')+f'<h3>{m}</h3><p class="uur">{n} uur</p>{prijs}<p class="om">{d}</p>'
+        r+=(f'<article{" class=top" if top else ""}>'+('<p class="label">ONZE AANRADER</p>' if top else '')+f'<h3>{m}</h3><p class="uur">{n} uur</p>{prijs}<p class="om">{d}</p>'
           +vink([f'{n} lesuren van 60 minuten','CBR-praktijkexamen','Tussentijdse toets (TTT)','Gratis proefles','Betalen in termijnen'])+f'<a class="k{"" if top else " lijn"}" href="proefles.html?pakket={n}">Kies {m}</a></article>')
     return f'<div class="pak">{r}</div>'
 def slot(t='Klaar om de weg op te gaan?',s='Zet vandaag de eerste stap richting jouw rijbewijs. Bij RIVO helpen we je graag op weg.'):
