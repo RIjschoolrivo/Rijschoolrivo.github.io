@@ -74,3 +74,14 @@
     });
   });
 }
+// Wisselen tussen automaat en schakel bij de pakketten
+document.querySelectorAll('.pakketten').forEach(v => v.addEventListener('change', e => {
+  if (e.target.name !== 'soort') return;
+  const les = e.target.value, regel = v.querySelector('.regel');
+  regel.textContent = regel.dataset[les];
+  v.querySelectorAll('[data-pakket]').forEach(a => {
+    a.href = `proefles.html?pakket=${a.dataset.pakket}&les=${les}`;
+    a.textContent = 'Kies ' + les;
+    a.setAttribute('aria-label', a.getAttribute('aria-label').replace(/automaat|schakel/, les));
+  });
+}));
