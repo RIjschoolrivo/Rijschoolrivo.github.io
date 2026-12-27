@@ -57,7 +57,7 @@ vink=lambda x:'<ul class="vink">'+''.join(f'<li>{a}</li>' for a in x)+'</ul>'
 def paks(k='h2'):
     keuze=f'''<div class="soort"><div><p class="badge">Steeds populairder</p><{k} class="slim">AUTOMAAT – DE SLIMME KEUZE VAN NU</{k}><p class="zacht">Geen koppeling of schakelen: meer rust tijdens het rijden en meer aandacht voor het verkeer.</p></div>
 <fieldset><legend>Waarin wil je lessen?</legend><div class="wissel"><label><input type="radio" name="soort" value="automaat" checked autocomplete="off"><span>Automaat<small>Aanbevolen</small></span></label><label><input type="radio" name="soort" value="schakel" autocomplete="off"><span>Schakel<small>Zelfde prijs</small></span></label></div>
-<div class="plus" aria-live="polite"><div data-toon="automaat">{vink(["Comfortabel in stadsverkeer en files","Minder handelingen, eenvoudiger beginnen","Klaar voor elektrisch rijden"])}</div><p class="regel" data-toon="schakel" hidden>Schakelrijlessen volg je voor dezelfde prijs. Twijfel je? Dan bespreken we het bij je proefles.</p></div></fieldset></div>'''
+<div class="plus" aria-live="polite"><div data-toon="automaat">{vink(["Comfortabel in stadsverkeer en files","Minder handelingen, eenvoudiger beginnen","De motor slaat niet af bij het wegrijden","Meer aandacht voor fietsers en verkeersborden","Klaar voor elektrisch rijden"])}</div><p class="regel" data-toon="schakel" hidden>Schakelrijlessen volg je voor dezelfde prijs. Twijfel je? Dan bespreken we het bij je proefles.</p></div></fieldset></div>'''
     r=''
     for m,n,p in PAK:
         kl,lab=LABEL.get(m,('',''));top=kl=='top'
