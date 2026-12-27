@@ -216,13 +216,28 @@ AF=form('begeleiding',veld('voornaam','Voornaam','text','given-name','Vul je voo
 pg['aanmelden.html']=('Bespreek jouw situatie | Rijschool RIVO','Heb je last van rijangst of faalangst? Vertel ons waar je tegenaan loopt. We nemen contact met je op om jouw situatie te bespreken.',
 kop('Bespreek jouw situatie','Vertel ons waar je tegenaan loopt. We nemen contact met je op en je zit nergens aan vast.')+f"""<section><div class="w fg"><div>{AF}</div><aside class="zij"><h2 style="font-size:1.4rem">Goed om te weten</h2>{punten([('Je zit nergens aan vast','We bespreken eerst wat je lastig vindt en wat je nodig hebt.'),('Op jouw tempo','Je hoeft geen rijervaring te hebben.'),('Liever direct contact?',f'Bel <a class="link" href="{TL}">{TEL}</a> of <a class="link" href="{WR}">stuur een WhatsApp</a>.')])}</aside></div></section>""")
 J=lambda x:f'<section><div class="w"><div class="tekst">{x}</div></div></section>'
-pg['algemene-voorwaarden.html']=('Algemene voorwaarden | Rijschool RIVO','De algemene voorwaarden van Rijschool RIVO.',kop('Algemene voorwaarden','')+J(f'<div class="nog"><strong>De algemene voorwaarden worden hier nog geplaatst.</strong><p style="margin-top:8px">Wil je ze nu al lezen? Vraag ze op via <a class="link" href="mailto:{MAIL}">{MAIL}</a>.</p></div>'))
-pg['privacyverklaring.html']=('Privacyverklaring | Rijschool RIVO','Lees welke gegevens Rijschool RIVO via deze website verwerkt, waarom, en welke rechten je hebt.',kop('Privacyverklaring','Zo gaan we om met de gegevens die je via deze website stuurt.')+J(f'''<h2 style="margin-top:0">Wie is verantwoordelijk?</h2><p>Rijschool RIVO, KvK 93373961. Je bereikt ons via <a class="link" href="mailto:{MAIL}">{MAIL}</a> of {TEL}.</p>
-<h2>Welke gegevens krijgen we?</h2><p>Alleen wat je zelf invult:</p>{vink(['Proeflesaanvraag: voor- en achternaam, telefoonnummer, e-mailadres, gewenste rijopleiding, rijervaring, gewenst pakket, voorkeur voor contact en je opmerkingen','Aanvraag bij rijangst of faalangst: naam, telefoonnummer, e-mailadres, of je begeleiding wilt bij rijangst of faalangst, voorkeur voor contact en wat je er zelf bij schrijft','Contactformulier: naam, e-mailadres, telefoonnummer als je dat invult, en je bericht'])}<p>Stuur via het formulier geen gevoelige gegevens mee, zoals medische informatie of je burgerservicenummer.</p>
-<h2>Waarom gebruiken we ze?</h2><p>Om contact met je op te nemen, je vraag te beantwoorden en op jouw verzoek een proefles of rijopleiding voor te bereiden. We gebruiken ze niet voor reclame en verkopen ze niet.</p>
-<h2>Wie verwerkt ze nog meer?</h2>{vink(['Google verwerkt een ingevuld formulier (via Google Apps Script) en bezorgt het als e-mail in onze mailbox','WhatsApp, als je ervoor kiest je aanvraag via WhatsApp te versturen','GitHub, waar deze website staat, verwerkt technische gegevens zoals je IP-adres om de pagina te tonen'])}<p>Deze diensten kunnen gegevens buiten de Europese Unie verwerken.</p>
-<h2>Hoe lang bewaren we ze?</h2><p>Niet langer dan nodig is om je aanvraag af te handelen. Word je leerling, dan bewaren we je gegevens zolang dat nodig is voor je rijopleiding en onze wettelijke plichten.</p>
-<h2>Welke rechten heb je?</h2><p>Je mag je gegevens inzien, laten verbeteren of laten verwijderen, en bezwaar maken tegen het gebruik. Mail ons daarvoor. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>'''))
+# De juridische teksten staan in _bron/teksten: "# " kop, "## " tussenkop, "- " punt, "1. " genummerd lid, "= naam | waarde" gegeven
+def juridisch(f):
+    def link(t):
+        t=t.replace('&','&amp;')
+        t=t.replace(MAIL,f'<a class="link" href="mailto:{MAIL}">{MAIL}</a>').replace(TEL,f'<a class="link" href="{TL}">{TEL}</a>')
+        return re.sub(r'https://[\w./-]*[\w/]',lambda m:f'<a class="link" href="{m[0]}">{m[0]}</a>',t).replace('afzonderlijke privacyverklaring','afzonderlijke <a class="link" href="privacyverklaring.html">privacyverklaring</a>')
+    r,soort=[],None
+    for l in open('_bron/teksten/'+f,encoding='utf-8').read().split('\n'):
+        m=re.match(r'(## |# |- |\d+\. |= )?(.*)$',l);k=(m[1] or '').strip();t=link(m[2])
+        nieuw={'-':'ul','=':'dl'}.get(k,'ol' if k[:1].isdigit() else None)
+        if nieuw!=soort:
+            if soort: r.append(f'</{soort}>')
+            if nieuw: r.append(f'<{nieuw}>')
+            soort=nieuw
+        if not l.strip(): continue
+        if nieuw=='dl': a,b=t.split(' | ');r.append(f'<div><dt>{a}</dt><dd>{b}</dd></div>')
+        elif nieuw: r.append(f'<li>{t}</li>')
+        elif k: h='h2' if k=='#' else 'h3';r.append(f'<{h}>{t}</{h}>')
+        else: r.append(f'<p>{t}</p>')
+    return J('<div class="jur">'+''.join(r)+(f'</{soort}>' if soort else '')+'</div>')
+pg['algemene-voorwaarden.html']=('Algemene voorwaarden | Rijschool RIVO','De algemene voorwaarden van Rijschool RIVO: over rijlessen, lespakketten, betalen, afzeggen, examens en jouw rechten.',kop('Algemene voorwaarden','Versie: 27 december 2026')+juridisch('algemene-voorwaarden.txt'))
+pg['privacyverklaring.html']=('Privacyverklaring | Rijschool RIVO','Lees welke gegevens Rijschool RIVO verwerkt, waarom, hoe lang we ze bewaren en welke rechten je hebt.',kop('Privacyverklaring','Laatst gewijzigd: 27 december 2026')+juridisch('privacyverklaring.txt'))
 pg['cookiebeleid.html']=('Cookiebeleid | Rijschool RIVO','Deze website plaatst geen cookies en volgt je niet.',kop('Cookiebeleid','Deze website plaatst geen cookies.')+J('<p>We gebruiken geen statistieken, advertenties of andere diensten die je volgen. Daarom zie je hier ook geen cookiemelding: er is niets om toestemming voor te vragen.</p><h2>Links naar andere diensten</h2><p>Klik je op WhatsApp, dan verlaat je onze website en gelden de voorwaarden en cookies van WhatsApp.</p><h2>Als dit verandert</h2><p>Gaan we later cookies gebruiken die niet noodzakelijk zijn, dan vragen we eerst je toestemming en passen we deze pagina aan.</p>'))
 pg['404.html']=('Pagina niet gevonden | Rijschool RIVO','Deze pagina bestaat niet.',kop('Deze pagina bestaat niet','Misschien is de link veranderd. Vanaf de homepage vind je alles terug.','<div class="kn"><a class="k" href="index.html">Naar de homepage</a><a class="k lijn" href="contact.html">Neem contact op</a></div>'))
 
@@ -235,7 +250,7 @@ def pagina(f,t,d,b):
     ld=[BED] if f=='index.html' or f.startswith('rijschool-') or f=='contact.html' else []
     if f in('veelgestelde-vragen.html','rijangst-faalangst.html','pakketten.html'): ld=[{'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in {'v':FAQ,'r':RFAQ,'p':PFAQ}[f[0]]]}]
     s=''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>' for x in ld)
-    no='<meta name="robots" content="noindex">' if f in('404.html','algemene-voorwaarden.html') else ''
+    no='<meta name="robots" content="noindex">' if f=='404.html' else ''
     li=lambda x:''.join(f'<li><a href="{h}">{e(n)}</a></li>' for h,n in x)
     b=b.replace('<p class="zacht lead"></p>','')
     return f'''<!DOCTYPE html>
@@ -270,7 +285,7 @@ for x in os.listdir('_bron'):
     if x.endswith(('.woff','.css','.js','.png','.jpg')) or x=='icoon.svg': shutil.copy('_bron/'+x,'assets/'+x)
 for f,(t,d,b) in pg.items(): open(f,'w').write(pagina(f,t,d,b).replace('href="index.html"','href="./"'))
 vandaag=date.today().isoformat()
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASIS}{"" if f=="index.html" else f}</loc><lastmod>{vandaag}</lastmod></url>\n' for f in pg if f not in('404.html','algemene-voorwaarden.html'))+'</urlset>\n')
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASIS}{"" if f=="index.html" else f}</loc><lastmod>{vandaag}</lastmod></url>\n' for f in pg if f!='404.html')+'</urlset>\n')
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASIS}sitemap.xml\n')
 open('CNAME','w').write('rijschoolrivo.nl\n')      # eigen domein voor GitHub Pages
 print(len(pg),'paginas')

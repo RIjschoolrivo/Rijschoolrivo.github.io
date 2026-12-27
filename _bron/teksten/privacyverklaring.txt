@@ -1,0 +1,154 @@
+# Artikel 1 – Wie zijn wij?
+Rijschool RIVO vindt de privacy van leerlingen, klanten en websitebezoekers belangrijk. Wij gaan zorgvuldig om met persoonsgegevens en verwerken deze volgens de Algemene verordening gegevensbescherming (AVG) en andere toepasselijke privacywetgeving.
+De verantwoordelijke voor de verwerking van persoonsgegevens is:
+= Bedrijfsnaam | Rijschool RIVO
+= Eigenaar | Ayoub Abettoy
+= Vestigingsadres | Tefelenstraat 10, 1107 SL Amsterdam
+= KvK-nummer | 93373961
+= Btw-nummer | NL005018451B27
+= E-mailadres | info@rijschoolrivo.nl
+= Telefoon/WhatsApp | 06 18 68 35 60
+= Website | www.rijschoolrivo.nl
+Heb je vragen over deze privacyverklaring of over de verwerking van jouw persoonsgegevens? Neem dan contact met ons op via info@rijschoolrivo.nl of 06 18 68 35 60 (telefonisch of via WhatsApp).
+
+# Artikel 2 – Welke persoonsgegevens verwerken wij?
+Welke gegevens wij verwerken, hangt af van de manier waarop je contact met ons opneemt, onze website bezoekt of gebruikmaakt van onze diensten.
+
+## 2.1 Gegevens van leerlingen en klanten
+- Voor- en achternaam.
+- Geboortedatum, indien noodzakelijk.
+- Adres en woonplaats.
+- Telefoonnummer en e-mailadres.
+- Gegevens over rijlessen, lespakketten en lesafspraken.
+- Lesgeschiedenis, voortgang en beoordelingen tijdens rijlessen.
+- Betalings-, transactie- en factuurgegevens.
+- Gegevens die noodzakelijk zijn voor het plannen of uitvoeren van praktijkexamens.
+
+## 2.2 Gegevens van websitebezoekers
+- IP-adres en technische loggegevens.
+- Browser-, apparaat- en besturingssysteemgegevens.
+- Gegevens over het gebruik van onze website.
+- Informatie die je zelf invult via contact-, aanvraag- of inschrijfformulieren.
+- Cookievoorkeuren en, indien van toepassing, gegevens die via cookies worden verzameld.
+
+## 2.3 Gezondheidsgegevens en medicijngebruik
+Een leerling kan uit eigen beweging informatie delen over gezondheid, medicijngebruik of rijgeschiktheid. Dit kan bijzondere persoonsgegevens betreffen. Wij verzoeken leerlingen om medische gegevens niet via algemene contactformulieren te versturen. Rijschool RIVO verwerkt dergelijke gegevens alleen wanneer daarvoor een geldige wettelijke grondslag en een toepasselijke uitzondering op het verbod op verwerking van bijzondere persoonsgegevens bestaat, en wanneer de verwerking noodzakelijk is. Als dat niet het geval is, vragen wij de leerling deze informatie niet met ons te delen of verwijzen wij naar de bevoegde instantie.
+
+# Artikel 3 – Waarom verwerken wij persoonsgegevens?
+Wij verwerken persoonsgegevens voor de volgende doeleinden:
+- Het beantwoorden van vragen en contactverzoeken.
+- Het verwerken van inschrijvingen en beheren van leerlinggegevens.
+- Het plannen, voorbereiden en uitvoeren van rijlessen.
+- Het bijhouden van lesafspraken, lesgeschiedenis en voortgang.
+- Het beheren van lespakketten, betalingen en eventuele terugbetalingen.
+- Het versturen van afspraken, herinneringen en andere belangrijke mededelingen.
+- Het aanvragen of plannen van praktijkexamens wanneer dit met de leerling is afgesproken.
+- Het opstellen van facturen en voeren van onze administratie.
+- Het beveiligen, onderhouden en verbeteren van onze website en dienstverlening.
+- Het voldoen aan wettelijke verplichtingen en het behandelen van geschillen.
+
+# Artikel 4 – Wettelijke grondslagen
+Wij verwerken persoonsgegevens alleen wanneer daarvoor een grondslag uit de AVG bestaat. Afhankelijk van de situatie kan dit zijn:
+
+## 4.1 Uitvoering van een overeenkomst
+Verwerking is noodzakelijk om een overeenkomst met jou uit te voeren of om op jouw verzoek stappen te zetten voordat een overeenkomst wordt gesloten, bijvoorbeeld bij inschrijving, lesplanning en betaling.
+
+## 4.2 Wettelijke verplichting
+Sommige gegevens moeten wij verwerken of bewaren om te voldoen aan wettelijke verplichtingen, bijvoorbeeld fiscale en administratieve verplichtingen.
+
+## 4.3 Toestemming
+Voor verwerkingen waarvoor toestemming nodig is, zoals het plaatsen van bepaalde niet-noodzakelijke cookies, vragen wij vooraf toestemming. Je kunt je toestemming op ieder moment intrekken. Het intrekken heeft geen terugwerkende kracht.
+
+## 4.4 Gerechtvaardigd belang
+Waar passend kunnen wij gegevens verwerken op basis van ons gerechtvaardigd belang, bijvoorbeeld voor de beveiliging van onze systemen, het beantwoorden van zakelijke correspondentie, het voorkomen van misbruik en het behandelen van geschillen. Wij wegen daarbij jouw privacybelangen en grondrechten mee.
+
+# Artikel 5 – Met wie delen wij persoonsgegevens?
+Rijschool RIVO verkoopt jouw persoonsgegevens niet. Wij delen gegevens alleen wanneer dat noodzakelijk is voor onze dienstverlening, wanneer wij daartoe wettelijk verplicht zijn of wanneer je daarvoor toestemming hebt gegeven. Afhankelijk van de gebruikte diensten kunnen de volgende partijen betrokken zijn:
+
+## 5.1 Website, formulieren en e-mail – GitHub en Google
+Onze website staat bij GitHub. GitHub verwerkt technische gegevens, zoals je IP-adres, om de website te tonen en te beveiligen. Vul je een formulier in op onze website, dan verwerkt Google de ingevulde gegevens via Google Apps Script en bezorgt Google ze als e-mail in onze mailbox. Kies je ervoor om je aanvraag via WhatsApp te versturen, dan verwerkt WhatsApp je bericht. Deze diensten kunnen gegevens buiten de Europese Economische Ruimte verwerken.
+
+## 5.2 Bankzaken – ING
+Wij maken gebruik van ING voor onze zakelijke bankzaken en het ontvangen en beheren van betalingen. Bij een bankoverschrijving kunnen betaalgegevens worden verwerkt, zoals de naam van de rekeninghouder, het rekeningnummer, het bedrag, de datum en de betalingsomschrijving.
+
+## 5.3 Betaalverzoeken – Tikkie
+Wij kunnen Tikkie van ABN AMRO gebruiken om betaalverzoeken te versturen en betalingen te ontvangen. Bij gebruik van Tikkie worden de gegevens verwerkt die nodig zijn om het betaalverzoek en de betaling uit te voeren en te registreren. De verwerking door Tikkie/ABN AMRO valt mede onder de eigen privacyinformatie en voorwaarden van die aanbieder.
+
+## 5.4 Betalingen – SumUp
+Wij kunnen SumUp gebruiken voor het verwerken van pinbetalingen en andere via SumUp aangeboden betaalmethoden. Daarbij kunnen onder meer transactiegegevens, betaalbedragen, datum en tijdstip en gegevens die nodig zijn voor betalingsverwerking, administratie en fraudepreventie worden verwerkt. Betaalkaartgegevens worden verwerkt volgens de systemen en beveiligingsprocedures van de betaaldienstverlener.
+
+## 5.5 Overige dienstverleners en instanties
+Afhankelijk van onze bedrijfsvoering kunnen wij gegevens delen met leveranciers van e-mail-, communicatie-, administratie-, boekhoud-, planning- en reserveringsdiensten. Ook kunnen gegevens aan het CBR of andere bevoegde instanties worden verstrekt wanneer dat noodzakelijk is voor een examenaanvraag, de uitvoering van onze dienstverlening of een wettelijke verplichting.
+Waar een partij namens ons persoonsgegevens verwerkt, beoordelen wij of een verwerkersovereenkomst of andere passende afspraken nodig zijn. Wij proberen de gegevensverstrekking te beperken tot wat noodzakelijk is.
+
+# Artikel 6 – Doorgifte buiten de Europese Economische Ruimte
+Sommige dienstverleners of hun subverwerkers kunnen gegevens verwerken buiten de Europese Economische Ruimte (EER). Als persoonsgegevens buiten de EER worden doorgegeven, gebeurt dit alleen wanneer aan de voorwaarden van de AVG is voldaan, bijvoorbeeld op basis van een adequaatheidsbesluit of passende waarborgen zoals standaardcontractbepalingen. De feitelijke doorgifte is afhankelijk van de diensten en instellingen die Rijschool RIVO gebruikt.
+
+# Artikel 7 – Hoe lang bewaren wij persoonsgegevens?
+Wij bewaren persoonsgegevens niet langer dan noodzakelijk voor de doeleinden waarvoor ze zijn verzameld, tenzij een wettelijke bewaartermijn geldt of bewaring noodzakelijk is voor het vaststellen, uitoefenen of onderbouwen van een rechtsvordering.
+- Contactaanvragen: zolang als nodig is om de vraag af te handelen en eventuele vervolgcommunicatie te verzorgen.
+- Leerling- en lesgegevens: zolang als nodig is voor de uitvoering en afhandeling van de overeenkomst en eventuele wettelijke of gerechtvaardigde vervolgdoeleinden.
+- Facturen en financiële administratie: de fiscale bewaartermijn is in beginsel 7 jaar; voor bepaalde gegevens kunnen afwijkende wettelijke termijnen gelden.
+- Correspondentie en klachten: zolang als nodig is voor de afhandeling en eventuele geschillen.
+- Website- en cookiegegevens: volgens de bewaartermijnen en instellingen van de betreffende systemen en cookies.
+Wanneer gegevens niet langer nodig zijn en er geen wettelijke of andere geldige reden voor bewaring bestaat, verwijderen of anonimiseren wij deze.
+
+# Artikel 8 – Cookies en vergelijkbare technieken
+Onze website kan cookies en vergelijkbare technieken gebruiken. Een cookie is een klein bestand dat op je apparaat kan worden opgeslagen wanneer je een website bezoekt.
+
+## 8.1 Functionele cookies
+Functionele cookies zijn nodig om de website goed te laten werken of om een door jou gevraagde functie te leveren. Voor zover de wet dit toestaat, kunnen deze zonder toestemming worden geplaatst.
+
+## 8.2 Analytische cookies
+Analytische cookies kunnen inzicht geven in het gebruik van de website, zodat wij de website kunnen verbeteren. Voor zover deze cookies niet onder een wettelijke uitzondering vallen, plaatsen wij ze pas nadat je toestemming hebt gegeven.
+
+## 8.3 Marketing- en trackingcookies
+Marketing- en trackingcookies kunnen worden gebruikt om bezoekers over websites heen te volgen of advertenties af te stemmen. Deze cookies plaatsen wij alleen nadat je daarvoor vooraf toestemming hebt gegeven.
+
+## 8.4 Cookiekeuzes beheren
+Je kunt je voorkeuren aanpassen via de eventuele cookie-instellingen op onze website. Je kunt cookies ook via de instellingen van je browser verwijderen of blokkeren. Het uitschakelen van bepaalde cookies kan invloed hebben op de werking van de website.
+De concrete cookies, aanbieders, doeleinden en bewaartermijnen moeten worden vermeld in het cookieoverzicht of de cookiebanner van de website. Welke cookies daadwerkelijk worden geplaatst, is afhankelijk van de actuele inrichting van de website.
+
+# Artikel 9 – Hoe beveiligen wij persoonsgegevens?
+Wij nemen passende technische en organisatorische maatregelen om persoonsgegevens te beschermen tegen verlies, misbruik, onbevoegde toegang, ongewenste openbaarmaking en ongeoorloofde wijziging. De maatregelen worden afgestemd op de aard van de gegevens, de risico's en de systemen die wij gebruiken. Toegang tot persoonsgegevens wordt waar mogelijk beperkt tot personen en dienstverleners die deze gegevens voor hun werkzaamheden nodig hebben. Geen enkele digitale omgeving kan echter volledige veiligheid garanderen.
+
+# Artikel 10 – Jouw privacyrechten
+Op grond van de AVG kun je, afhankelijk van de omstandigheden, de volgende rechten uitoefenen:
+- Recht op inzage: opvragen welke persoonsgegevens wij van jou verwerken.
+- Recht op rectificatie: onjuiste of onvolledige gegevens laten corrigeren.
+- Recht op verwijdering: verzoeken om gegevens te wissen wanneer aan de wettelijke voorwaarden is voldaan.
+- Recht op beperking: verzoeken om de verwerking tijdelijk te beperken.
+- Recht van bezwaar: bezwaar maken tegen verwerkingen die op onze gerechtvaardigde belangen zijn gebaseerd; tegen direct marketing kun je altijd bezwaar maken.
+- Recht op gegevensoverdraagbaarheid: in bepaalde gevallen jouw gegevens ontvangen in een gangbaar, machineleesbaar formaat of laten overdragen.
+- Recht om toestemming in te trekken: wanneer verwerking op toestemming berust, kun je die toestemming op ieder moment intrekken.
+Deze rechten zijn niet absoluut. Soms mogen of moeten wij gegevens blijven bewaren, bijvoorbeeld vanwege een wettelijke bewaarplicht. Wij leggen uit wanneer wij een verzoek niet of slechts gedeeltelijk kunnen uitvoeren.
+
+# Artikel 11 – Hoe kun je een privacyverzoek indienen?
+Wil je een beroep doen op jouw privacyrechten of heb je een vraag over jouw persoonsgegevens? Neem dan contact op met Rijschool RIVO via:
+- E-mail: info@rijschoolrivo.nl
+- Telefoon/WhatsApp: 06 18 68 35 60
+Omschrijf zo duidelijk mogelijk welk verzoek je wilt indienen. Om te voorkomen dat wij persoonsgegevens aan de verkeerde persoon verstrekken, kunnen wij je vragen je identiteit te controleren. Wij vragen daarbij niet om meer gegevens dan noodzakelijk.
+Wij reageren in principe binnen één maand na ontvangst van je verzoek. Als een verzoek ingewikkeld is of als je meerdere verzoeken indient, kan deze termijn volgens de AVG met maximaal twee maanden worden verlengd. Wij informeren je dan binnen één maand over die verlenging en de reden daarvoor.
+
+# Artikel 12 – Klachten
+Ben je niet tevreden over de manier waarop wij met jouw persoonsgegevens omgaan? Neem dan eerst contact met ons op via info@rijschoolrivo.nl of 06 18 68 35 60. Je hebt ook het recht om een klacht in te dienen bij de Autoriteit Persoonsgegevens via https://autoriteitpersoonsgegevens.nl/.
+
+# Artikel 13 – Minderjarigen
+Rijschool RIVO kan persoonsgegevens verwerken van minderjarige leerlingen. Wij behandelen deze gegevens zorgvuldig. Wanneer toestemming de wettelijke grondslag is voor een rechtstreeks aan een kind aangeboden online dienst en het kind jonger is dan 16 jaar, vragen wij waar de AVG dit vereist toestemming aan de ouder of wettelijke vertegenwoordiger. Voor andere verwerkingen beoordelen wij per situatie welke wettelijke grondslag geldt.
+
+# Artikel 14 – Geautomatiseerde besluitvorming
+Rijschool RIVO neemt geen besluiten over leerlingen die uitsluitend zijn gebaseerd op geautomatiseerde verwerking en die rechtsgevolgen hebben of hen anderszins aanzienlijk treffen. Beoordelingen van de rijvaardigheid, begeleiding en beslissingen over de voortgang worden door de instructeur of een bevoegde medewerker beoordeeld.
+
+# Artikel 15 – Wijzigingen in deze privacyverklaring
+Wij kunnen deze privacyverklaring aanpassen wanneer onze dienstverlening, website, gebruikte systemen of wetgeving verandert. De meest recente versie wordt op www.rijschoolrivo.nl gepubliceerd. Bovenaan de verklaring staat de datum waarop deze voor het laatst is gewijzigd. Wij adviseren je deze verklaring regelmatig te bekijken.
+
+# Contactgegevens Rijschool RIVO
+Rijschool RIVO – De brug naar jouw rijbewijs.
+= Eigenaar | Ayoub Abettoy
+= Adres | Tefelenstraat 10, 1107 SL Amsterdam
+= KvK-nummer | 93373961
+= Btw-nummer | NL005018451B27
+= E-mail | info@rijschoolrivo.nl
+= Telefoon/WhatsApp | 06 18 68 35 60
+= Website | www.rijschoolrivo.nl
+= Laatst gewijzigd | 27 december 2026

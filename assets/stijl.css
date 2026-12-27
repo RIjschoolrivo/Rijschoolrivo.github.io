@@ -151,3 +151,7 @@ h2~.pak,.lead+.pak{margin-top:60px}
 @media(max-width:980px){.uspb ul{grid-template-columns:1fr 1fr;padding:12px 28px}.uspb li{padding:22px 20px}.uspb li:nth-child(3){border-left:0}.uspb li:nth-child(n+3){border-top:1px solid var(--l)}}
 @media(max-width:700px){.uspb{padding:32px 0 44px}.uspb ul{padding:6px 12px}.uspb li{flex-direction:column;justify-content:flex-start;text-align:center;gap:12px;padding:22px 8px;font-size:1rem}.uspb i{width:54px;height:54px}.uspb+.autom{padding-top:8px}}
 .plaats a span{text-align:right}
+/* voorwaarden en privacyverklaring */
+.jur{overflow-wrap:break-word}.jur h2:first-child{margin-top:0}.jur h3{font-size:1.1rem;margin:26px 0 8px}.jur p{margin:10px 0}.jur ul,.jur ol{margin:10px 0;padding-left:28px}.jur ul{list-style:disc}.jur ol{list-style:decimal}.jur li{margin:8px 0;padding-left:4px}.jur li::marker{color:var(--a2);font-weight:600}
+.jur dl{margin:16px 0;border-top:1px solid var(--l)}.jur dl div{display:grid;grid-template-columns:200px 1fr;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--l)}.jur dt{font-weight:600;color:var(--z)}.jur dd{margin:0;min-width:0}
+@media(max-width:700px){.jur dl div{grid-template-columns:1fr}}
