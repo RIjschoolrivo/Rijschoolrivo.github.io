@@ -1,5 +1,5 @@
 # Bouwt de website van RIVO Rijschool. Draaien vanuit de hoofdmap: python3 _bron/build.py
-import json,shutil,urllib.parse,os,re
+import hashlib,json,shutil,urllib.parse,os,re
 from datetime import date
 BASIS='https://rijschoolrivo.github.io/'      # wijzigen naar https://www.rijschoolrivo.nl/ zodra het domein is gekoppeld
 GOOGLE_REVIEWS=''                              # link naar het Google-bedrijfsprofiel; de sectie Ervaringen verschijnt zodra dit is ingevuld
@@ -13,6 +13,8 @@ PAK=[(20,1925),(25,2249),(30,2559),(40,3179)]
 STAD=['Amsterdam','Amstelveen','Zaandam','Diemen','Landsmeer']
 sl=lambda s:f'rijschool-{s.lower()}.html'
 MENU=[('index.html','Home'),('over-rivo.html','Over RIVO'),('rijlessen.html','Rijlessen'),('pakketten.html','Pakketten & Tarieven'),('werkgebied.html','Werkgebied'),('veelgestelde-vragen.html','Veelgestelde vragen'),('contact.html','Contact')]
+# versienummer achter stijl, script en icoon, zodat browsers na een wijziging meteen de nieuwe versie laden
+V=lambda f:f'assets/{f}?v='+hashlib.md5(open('_bron/'+f,'rb').read()).hexdigest()[:8]
 e=lambda s:s.replace('&','&amp;')
 LOGO=open('_bron/logo.svg').read().replace('viewBox','focusable="false" viewBox')
 PR='<a class="k" href="proefles.html">Proefles aanvragen</a>'
@@ -157,9 +159,9 @@ def pagina(f,t,d,b):
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASIS}assets/deel.png">
 <meta name="theme-color" content="#142d4e">
-<link rel="icon" href="assets/icoon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icoon.png">
+<link rel="icon" href="{V('icoon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icoon.png">
 <link rel="preload" href="assets/poppins-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/stijl.css">{s}
+<link rel="stylesheet" href="{V('stijl.css')}">{s}
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -170,7 +172,7 @@ def pagina(f,t,d,b):
 <footer><div class="w"><div class="vt"><div>{LOGO}<p style="margin-top:22px">Rijden is vertrouwen opbouwen.</p></div><div><h2>Navigatie</h2><ul>{li(MENU)}</ul></div><div><h2>Werkgebied</h2><ul>{li([(sl(s),s) for s in STAD])}</ul></div><div><h2>Contact</h2><ul>{li([(TL,TEL),('mailto:'+MAIL,MAIL),(WA,'WhatsApp')])}</ul><h2 style="margin-top:26px">Juridisch</h2><ul>{li([('algemene-voorwaarden.html','Algemene voorwaarden'),('privacyverklaring.html','Privacyverklaring'),('cookiebeleid.html','Cookiebeleid')])}</ul></div></div><div class="on"><span>RIVO Rijschool</span><span>KvK 93373961</span><span>Btw NL005018451B27</span></div></div></footer>
 <a class="wa" href="{WA}">WhatsApp</a>
 <div class="balk"><a href="{WA}">WhatsApp</a><a href="proefles.html">Proefles aanvragen</a></div>
-<script src="assets/script.js"></script>
+<script src="{V('script.js')}"></script>
 </body>
 </html>
 '''
