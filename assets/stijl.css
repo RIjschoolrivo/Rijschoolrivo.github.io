@@ -150,3 +150,4 @@ h2~.pak,.lead+.pak{margin-top:60px}
 .uspb+.autom{padding-top:32px}
 @media(max-width:980px){.uspb ul{grid-template-columns:1fr 1fr;padding:12px 28px}.uspb li{padding:22px 20px}.uspb li:nth-child(3){border-left:0}.uspb li:nth-child(n+3){border-top:1px solid var(--l)}}
 @media(max-width:700px){.uspb{padding:32px 0 44px}.uspb ul{padding:6px 12px}.uspb li{flex-direction:column;justify-content:flex-start;text-align:center;gap:12px;padding:22px 8px;font-size:1rem}.uspb i{width:54px;height:54px}.uspb+.autom{padding-top:8px}}
+.plaats a span{text-align:right}
