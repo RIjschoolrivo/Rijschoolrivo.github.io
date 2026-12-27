@@ -38,7 +38,16 @@
     };
     const velden = () => [...f.elements].filter(e => e.name && !e.name.startsWith('_') && e.type !== 'radio').concat([...f.querySelectorAll('[type=radio]')].filter((r, i, a) => a.findIndex(x => x.name === r.name) === i));
     const alles = () => { const slecht = velden().filter(e => !controleer(e)); if (slecht[0]) slecht.sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1)[0].focus(); return !slecht.length; };
-    f.addEventListener('change', e => { if (e.target.name && !e.target.name.startsWith('_')) controleer(e.target.type === 'radio' ? f.querySelector(`[name=${e.target.name}]`) : e.target); });
+    // tijdens een muisklik of tik de foutmeldingen pas na de klik bijwerken: anders verspringt de pagina en mist de klik zijn doel
+    let ingedrukt = false; const wacht = new Set();
+    const bijwerken = () => { ingedrukt = false; wacht.forEach(controleer); wacht.clear(); };
+    addEventListener('mousedown', () => { ingedrukt = true; }, true);
+    for (const s of ['mouseup', 'dragend', 'blur']) addEventListener(s, e => { if (s !== 'blur' || e.target === window) setTimeout(bijwerken); }, true);
+    f.addEventListener('change', e => {
+      if (!e.target.name || e.target.name.startsWith('_')) return;
+      const v = e.target.type === 'radio' ? f.querySelector(`[name=${e.target.name}]`) : e.target;
+      if (ingedrukt) wacht.add(v); else controleer(v);
+    });
     const gegevens = () => { const d = {}; for (const [k, v] of new FormData(f)) if (!k.startsWith('_') && k !== 'akkoord' && String(v).trim()) d[k[0].toUpperCase() + k.slice(1)] = String(v).trim(); return d; };
     const fout = t => { meld.textContent = t; meld.hidden = false; meld.focus(); };
 
