@@ -9,7 +9,13 @@ WA=wa('Hallo RIVO, ik heb een vraag over rijlessen.')
 eur=lambda n:'€\u00a0'+f'{n:,}'.replace(',','.')
 # Zet een liggende foto van minimaal 2000 pixels breed neer als _bron/hero.jpg; die vervangt dan de tekening bovenaan de homepage
 FOTO=' style="--foto:linear-gradient(90deg,#142d4edd 25%,#142d4e55),url(assets/hero.jpg)"' if os.path.exists('_bron/hero.jpg') else ''
-PAK=[(20,1925),(25,2249),(30,2559),(40,3179)]
+# naam, lesuren, prijs (None = prijs op aanvraag), omschrijving
+PAK=[('RIVO Start',20,1925,'Een goede basis om te beginnen met rijlessen.'),
+('RIVO Groei',30,2559,'Voor leerlingen die hun rijvaardigheid verder willen ontwikkelen.'),
+('RIVO Plus',35,2869,'Voor leerlingen die een goede balans zoeken tussen voldoende oefentijd en persoonlijke begeleiding.'),
+('RIVO Compleet',40,3179,'Een uitgebreid pakket voor leerlingen die zich goed willen voorbereiden op het praktijkexamen.'),
+('RIVO Premium',50,None,'Voor leerlingen die extra veel oefentijd en begeleiding willen.')]
+POPULAIR='RIVO Plus'
 STAD=['Amsterdam','Amstelveen','Zaandam','Diemen','Landsmeer']
 sl=lambda s:f'rijschool-{s.lower()}.html'
 MENU=[('index.html','Home'),('over-rivo.html','Over RIVO'),('rijlessen.html','Rijlessen'),('pakketten.html','Pakketten & Tarieven'),('werkgebied.html','Werkgebied'),('veelgestelde-vragen.html','Veelgestelde vragen'),('contact.html','Contact')]
@@ -36,7 +42,7 @@ FAQ=[('Hoe kan ik beginnen met rijlessen?','Vraag een proefles aan via het formu
 ('Kan ik in termijnen betalen?','Ja, betalen in termijnen is mogelijk bij alle rijlespakketten.'),
 ('In welke plaatsen geeft RIVO rijles?','In Amsterdam, Amstelveen, Zaandam, Diemen en Landsmeer.'),
 ('Kan ik rijlessen volgen als ik rijangst heb?','Ja. We beginnen rustig, op een plek waar jij je prettig voelt, en bouwen het stap voor stap op. Ook voor je praktijkexamen kun je kiezen voor een faalangstexamen.'),
-('Welke rijlespakketten zijn beschikbaar?','Er zijn vier pakketten: '+', '.join(f'{n} lesuren voor {eur(p)}' for n,p in PAK[:-1])+f' en {PAK[-1][0]} lesuren voor {eur(PAK[-1][1])}. Een lesuur is 60 minuten. Bij elk pakket horen het CBR-praktijkexamen en een tussentijdse toets.'),
+('Welke rijlespakketten zijn beschikbaar?','Er zijn vijf pakketten: '+', '.join(f'{m} met {n} lesuren '+(f'voor {eur(p)}' if p else '(prijs op aanvraag)') for m,n,p,_ in PAK)+'. Een lesuur is 60 minuten. Bij elk pakket horen het CBR-praktijkexamen en een tussentijdse toets.'),
 ('Hoeveel rijlessen heb ik gemiddeld nodig?','Gemiddeld heeft een leerling ongeveer 41 tot 43 lesuren nodig om zich voor te bereiden op het praktijkexamen. Het daadwerkelijke aantal verschilt per persoon en is afhankelijk van je rijervaring, leertempo en verkeersinzicht.\nBij RIVO duren rijlessen minimaal 90 minuten. Tijdens de proefles bekijken we jouw startniveau en geven we je een persoonlijk advies over het verwachte aantal rijlessen.\nHeb je later extra rijlessen nodig? Dan kun je eenvoudig losse lessen bijboeken.'),
 ('Vanaf welke leeftijd mag ik lessen?','Je mag rijlessen nemen vanaf 16,5 jaar. Theorie-examen doen kan vanaf 16 jaar en praktijkexamen vanaf 17 jaar.'),
 ('Wat is een tussentijdse toets (TTT)?','Dat is een oefenexamen bij het CBR. Je ervaart hoe een examen verloopt en weet daarna waar je nog aan moet werken.'),
@@ -48,9 +54,11 @@ vink=lambda x:'<ul class="vink">'+''.join(f'<li>{a}</li>' for a in x)+'</ul>'
 
 def paks():
     r=''
-    for n,p in PAK:
-        v=n*70+590-p
-        r+=f'<article><h3>{n} lesuren</h3><p class="prijs">{eur(p)}</p><p class="voor">{eur(v)} voordeel</p>'+vink([f'{n} lesuren van 60 minuten','CBR-praktijkexamen','Tussentijdse toets (TTT)','Gratis proefles','Betalen in termijnen'])+f'<a class="k" href="proefles.html?pakket={n}" aria-label="Pakket van {n} lesuren aanvragen">Pakket aanvragen</a></article>'
+    for m,n,p,d in PAK:
+        top=m==POPULAIR
+        prijs=f'<p class="prijs">{eur(p)}</p><p class="voor">{eur(n*70+590-p)} voordeel</p>' if p else '<p class="prijs vraag">Prijs op aanvraag</p>'
+        r+=(f'<article{" class=top" if top else ""}>'+('<p class="label">POPULAIRSTE KEUZE</p>' if top else '')+f'<h3>{m}</h3><p class="uur">{n} uur</p>{prijs}<p class="om">{d}</p>'
+          +vink([f'{n} lesuren van 60 minuten','CBR-praktijkexamen','Tussentijdse toets (TTT)','Gratis proefles','Betalen in termijnen'])+f'<a class="k{"" if top else " lijn"}" href="proefles.html?pakket={n}">Kies {m}</a></article>')
     return f'<div class="pak">{r}</div>'
 def slot(t='Klaar om de weg op te gaan?',s='Zet vandaag de eerste stap richting jouw rijbewijs. Bij RIVO helpen we je graag op weg.'):
     return f'<section class="grijs slot"><div class="w"><div><h2>{t}</h2><p class="zacht lead">{s}</p></div><div class="kn">{PR}<a class="k lijn" href="contact.html">Neem contact op</a></div></div></section>'
@@ -73,7 +81,7 @@ def eind(knop):
 form=lambda s,x:f'<form data-soort="{s}" action="https://formsubmit.co/{MAIL}" method="post">{x}</form>'
 PF=form('proefles',veld('voornaam','Voornaam','text','given-name','Vul je voornaam in.')+veld('achternaam','Achternaam','text','family-name','Vul je achternaam in.')+veld('telefoon','Telefoonnummer','tel','tel','Vul je telefoonnummer in.')+veld('email','E-mailadres','email','email','Vul je e-mailadres in.')
  +radio('rijopleiding','Gewenste rijopleiding',['Automaat','Schakel'],'Kies automaat of schakel.')+radio('rijervaring','Rijervaring',['Beginner','Ervaring'],'Kies wat het beste bij je past.')
- +'<p class="h gekozen" hidden></p><input type="hidden" name="pakket" value="" data-pakketten="'+'|'.join(f'{n}={n} lesuren, {eur(p)}' for n,p in PAK)+'">'
+ +'<p class="h gekozen" hidden></p><input type="hidden" name="pakket" value="" data-pakketten="'+'|'.join(f'{n}={m}, {n} lesuren, '+(eur(p) if p else 'prijs op aanvraag') for m,n,p,_ in PAK)+'">'
  +radio('contact','Hoe mogen we contact opnemen?',['Telefoon','WhatsApp','E-mail'],'Kies hoe we contact mogen opnemen.')
  +'<div class="h"><label for="opmerking">Opmerkingen (niet verplicht)</label><textarea id="opmerking" name="opmerking"></textarea></div>'+eind('Verstuur aanvraag'))
 CF=form('contact',veld('naam','Naam','text','name','Vul je naam in.','h')+veld('email','E-mailadres','email','email','Vul je e-mailadres in.')+veld('telefoon','Telefoonnummer','tel','tel','',False)+'<div class="h"><label for="bericht">Je vraag</label><textarea id="bericht" name="bericht" required aria-describedby="f-bericht" data-leeg="Schrijf je vraag op."></textarea><p class="fout" id="f-bericht"></p></div>'+eind('Verstuur bericht'))
@@ -89,7 +97,7 @@ f'''<section class="zwart hero{" foto" if FOTO else ""}"{FOTO}><div class="w"><d
 <section class="usp" aria-label="Voordelen"><div class="w"><ul>{''.join(f'<li>{ico(p)}{t}</li>' for t,p in USP)}</ul></div></section>
 <section><div class="w twee"><div><h2>Waarom kiezen voor RIVO?</h2><p class="lead zacht">Rijden is vertrouwen opbouwen. Daarom kijken we eerst naar jou, en dan pas naar het examen.</p><div class="kn"><a class="k lijn" href="over-rivo.html">Lees meer over RIVO</a></div></div>{punten([('Persoonlijke aandacht','Je krijgt begeleiding die past bij wat jij nodig hebt.'),('Geduld','Een fout maken hoort bij leren. We nemen de tijd om het nog eens te doen.'),('Duidelijke communicatie','Je weet na elke les wat goed ging en waar je aan werkt.'),('Je eigen tempo','We gaan verder als jij er klaar voor bent.'),('Meer zelfvertrouwen','Je leert zelf keuzes maken in het verkeer.'),('Lessen op jouw niveau','Beginner of al ervaring, de opleiding sluit erop aan.')])}</div></section>
 <section class="grijs"><div class="w"><h2>Onze rijlessen</h2>{LES}</div></section>
-<section><div class="w"><h2>Rijlespakketten</h2><p class="lead zacht">Lessen, praktijkexamen en tussentijdse toets in één prijs.</p>{paks()}<p class="noot zacht">Betalen in termijnen is mogelijk bij alle rijlespakketten. <a class="link" href="pakketten.html">Bekijk alle tarieven</a></p></div></section>
+<section class="pakvak"><div class="w"><h2>Rijlespakketten</h2><p class="lead zacht">Lessen, praktijkexamen en tussentijdse toets in één prijs.</p>{paks()}<p class="noot zacht">Betalen in termijnen is mogelijk bij alle rijlespakketten. <a class="link" href="pakketten.html">Bekijk alle tarieven</a></p></div></section>
 <section class="zwart"><div class="w"><h2>Hoe werkt het?</h2>{STAP}</div></section>
 {REV}<section><div class="w twee"><div><h2>Rijles bij jou in de buurt</h2><p class="lead zacht">RIVO geeft les in vijf plaatsen in en rond Amsterdam.</p></div>{plaatsen}</div></section>'''+slot())
 pg['over-rivo.html']=('Over RIVO Rijschool | Rijden is vertrouwen opbouwen','RIVO Rijschool leidt sinds 2024 bestuurders op met geduld, duidelijke uitleg en persoonlijke begeleiding. Lees hoe we werken.',
@@ -105,9 +113,9 @@ kop('Rijlessen die bij jou passen','In een automaat of schakelauto, voor beginne
 +f'''</div></section><section class="grijs"><div class="w twee"><div><h2>Hoe lang duurt een les?</h2></div><div class="lead" style="margin-top:0"><p>Een rijles duurt <strong>minimaal 90 minuten</strong>.</p><p>Zo heb je tijd om verkeerssituaties te oefenen, een vaardigheid echt onder de knie te krijgen en de les rustig af te ronden.</p></div></div></section>
 <section><div class="w twee"><h2>Ook mogelijk</h2>{punten([('Spoedcursus','Je volgt je lessen in een korte periode. Vraag naar de mogelijkheden.'),('Opfrisles','Je hebt je rijbewijs al, maar wilt weer met vertrouwen de weg op.'),('Proefexamen bij de rijschool','Je rijdt een examen na en hoort wat nog beter kan. Het proefexamen is gratis.')])}</div></section>'''+slot())
 dl=lambda t,x:f'<div><h3>{t}</h3><dl>'+''.join(f'<div><dt>{a}</dt><dd>{b if isinstance(b,str) else eur(b)}</dd></div>' for a,b in x)+'</dl></div>'
-pg['pakketten.html']=('Rijlespakketten en tarieven | RIVO Rijschool','Vier rijlespakketten vanaf € 1.925, inclusief praktijkexamen en tussentijdse toets. Rijles € 70 per 60 minuten. Betalen in termijnen is mogelijk.',
-kop('Pakketten en tarieven','Vier pakketten, met het CBR-praktijkexamen en een tussentijdse toets (TTT) erbij.')+f'''<section class="grijs" style="padding-top:56px"><div class="w">{paks()}
-<p class="noot"><strong>Betalen in termijnen is mogelijk bij alle rijlespakketten.</strong></p><p class="noot zacht" style="margin-top:8px">Een lesuur is 60 minuten en een rijles duurt minimaal 90 minuten. Alle prijzen zijn inclusief btw.</p></div></section>
+pg['pakketten.html']=('Rijlespakketten en tarieven | RIVO Rijschool','Vijf rijlespakketten vanaf € 1.925, inclusief praktijkexamen en tussentijdse toets. Rijles € 70 per 60 minuten. Betalen in termijnen is mogelijk.',
+kop('Pakketten en tarieven','Vijf pakketten, met het CBR-praktijkexamen en een tussentijdse toets (TTT) erbij.')+f'''<section class="lichtgrijs pakvak"><div class="w">{paks()}
+<ul class="info">{''.join(f'<li>{ico(i)}<span>{t}</span></li>' for t,i in [('Alle rijlessen duren minimaal <strong>90 minuten</strong>.','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>'),('Pakketten kunnen <strong>in termijnen</strong> worden betaald.',USP[2][1]),('Rijlessen zijn mogelijk in zowel <strong>automaat als schakel</strong>.',USP[1][1]),('Een <strong>proefles</strong> helpt om te bepalen welk pakket het beste bij je past.',USP[0][1])])}</ul><p class="noot zacht">Een lesuur is 60 minuten en een rijles duurt minimaal 90 minuten. Alle prijzen zijn inclusief btw.</p></div></section>
 <section><div class="w"><h2>Losse tarieven</h2><div class="tarief" style="margin-top:40px">{dl('Rijlessen',[('Proefles',50),('Rijles van 60 minuten',70)])}{dl('Examens en toetsen',[('CBR-praktijkexamen',350),('Faalangstexamen',350),('BNOR-examen',350),('Tussentijdse toets (TTT)',240),('Proefexamen bij de rijschool','Gratis')])}</div><p class="noot zacht">Neem je na de proefles een pakket? Dan is de proefles gratis.</p></div></section>'''+slot('Weet je nog niet welk pakket past?','Na een proefles krijg je een eerlijk advies over het aantal lessen.'))
 pg['proefles.html']=('Proefles aanvragen | RIVO Rijschool','Vraag een proefles aan bij RIVO Rijschool, in automaat of schakel. Een proefles kost € 50 en is gratis bij een rijlespakket.',
 kop('Proefles aanvragen','Vul het formulier in, dan nemen we contact met je op om een moment te plannen.')+f'''<section><div class="w fg"><div>{PF}</div><aside class="zij"><h2 style="font-size:1.4rem">Goed om te weten</h2>{punten([('€ 50 voor een proefles','Gratis als je daarna een pakket neemt.'),('Automaat of schakel','Jij kiest in welke auto je begint.'),('Liever direct contact?',f'Bel of app <a class="link" href="{TL}">{TEL}</a>.')])}</aside></div></section>''')

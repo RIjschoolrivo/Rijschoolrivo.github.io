@@ -95,3 +95,12 @@ footer{background:var(--z);color:#fff;padding:80px 0 36px;font-size:.97rem}.vt{d
 .zet .w{text-align:center;max-width:820px}.zet .lead{margin-inline:auto}.zet .kn{justify-content:center}
 @media(max-width:980px){.zorg .w{grid-template-columns:1fr;gap:44px}.stap.licht{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.vormen,.stap.licht{grid-template-columns:1fr}.vormen article{padding:28px 24px}}
+.pakvak .w{max-width:1320px}.pak{grid-template-columns:repeat(5,1fr);gap:18px;align-items:stretch;margin-top:64px}
+.pak article{border-radius:18px;padding:30px 22px 24px;box-shadow:0 2px 10px #142d4e0d;position:relative}
+.pak h3{font-size:1.3rem}.pak .uur{font-weight:600;color:var(--t)}.pak .prijs{font-size:2rem;margin:20px 0 6px}.pak .vraag{font-size:1.35rem;line-height:1.25;min-height:3.65rem;margin-bottom:0}.pak .om{color:var(--t);font-size:.96rem;line-height:1.5;margin-top:14px}
+.pak .vink{margin:18px 0 24px}.pak .k{padding:14px 10px}
+.pak .top{border:2px solid var(--a);margin:-18px 0;padding:48px 22px 42px;box-shadow:0 16px 40px #142d4e24}.pak .label{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--a);color:var(--z);font-weight:600;font-size:.8rem;letter-spacing:.05em;line-height:1;padding:10px 16px;border-radius:99px;white-space:nowrap}
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:64px}.info li{display:flex;gap:14px;line-height:1.5}.info svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--a2);stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1200px){.pak{grid-template-columns:repeat(6,1fr);gap:24px 20px}.pak article{grid-column:span 2}.pak article:nth-child(n+4){grid-column:span 3}.pak .top{margin:-18px 0 0;padding-bottom:24px}.pak .vraag{min-height:0}.info{grid-template-columns:1fr 1fr}}
+@media(max-width:980px){.pak{grid-template-columns:1fr 1fr}.pak article,.pak article:nth-child(n+4){grid-column:auto}.pak .top{grid-column:1/-1;margin:10px 0 0}}
+@media(max-width:700px){.pak{grid-template-columns:1fr;margin-top:40px}.pak .top{margin:14px 0 4px}.info{grid-template-columns:1fr;gap:18px;margin-top:44px}}
