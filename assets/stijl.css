@@ -143,3 +143,10 @@ h2~.pak,.lead+.pak{margin-top:60px}
 .pak .voor span{font-weight:400;color:var(--t)}.noot+.noot{margin-top:14px}
 .reken{max-width:860px;margin-top:28px;border:1px solid var(--l)!important;border-radius:14px;background:#fff;padding:0 26px}.reken summary{padding:18px 0;font-size:1.02rem}.reken p{padding:0 0 14px}.reken li{display:grid;grid-template-columns:150px 1fr;gap:4px 18px;padding:12px 0;border-top:1px solid var(--l)}.reken b{font-weight:600}.reken span{color:var(--t)}.reken strong{color:var(--z);font-weight:600}.reken ul{padding-bottom:10px}
 @media(max-width:700px){.reken{padding:0 20px}.reken li{grid-template-columns:1fr}}
+/* voordelenbalk homepage */
+.uspb{padding:56px 0}.uspb ul{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:22px;box-shadow:0 14px 40px #172b461a,0 2px 6px #172b460d;padding:30px 0}
+.uspb li{display:flex;align-items:center;gap:16px;padding:8px 20px 8px 34px;font-weight:600;font-size:1.05rem;line-height:1.35;color:var(--z)}.uspb li+li{border-left:1px solid var(--l)}
+.uspb i{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fdf0dc}.uspb svg{width:28px;height:28px;fill:none;stroke:var(--a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.uspb+.autom{padding-top:32px}
+@media(max-width:980px){.uspb ul{grid-template-columns:1fr 1fr;padding:12px 28px}.uspb li{padding:22px 20px}.uspb li:nth-child(3){border-left:0}.uspb li:nth-child(n+3){border-top:1px solid var(--l)}}
+@media(max-width:700px){.uspb{padding:32px 0 44px}.uspb ul{padding:6px 12px}.uspb li{flex-direction:column;justify-content:flex-start;text-align:center;gap:12px;padding:22px 8px;font-size:1rem}.uspb i{width:54px;height:54px}.uspb+.autom{padding-top:8px}}
