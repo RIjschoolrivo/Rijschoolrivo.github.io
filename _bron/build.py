@@ -190,6 +190,7 @@ pg['cookiebeleid.html']=('Cookiebeleid | RIVO Rijschool','Deze website plaatst g
 pg['404.html']=('Pagina niet gevonden | RIVO Rijschool','Deze pagina bestaat niet.',kop('Deze pagina bestaat niet','Misschien is de link veranderd. Vanaf de homepage vind je alles terug.','<div class="kn"><a class="k" href="index.html">Naar de homepage</a><a class="k lijn" href="contact.html">Neem contact op</a></div>'))
 
 BED={'@context':'https://schema.org','@type':'LocalBusiness','name':'RIVO Rijschool','description':'Rijschool voor automaat- en schakelrijlessen','url':BASIS,'telephone':'+31618683560','email':MAIL,'foundingDate':'2024','slogan':'Rijden is vertrouwen opbouwen.','logo':BASIS+'assets/icoon.png','image':BASIS+'assets/deel.png','areaServed':[{'@type':'City','name':s} for s in STAD],'priceRange':'€€'}
+BEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h16a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-9.500L6 21.500v-4H4A1.500 1.500 0 0 1 2.500 16V6A1.500 1.500 0 0 1 4 4.500Z"/><path d="M7.500 11h.01M12 11h.01M16.500 11h.01" stroke-width="2.600"/></svg>'
 def pagina(f,t,d,b):
     url=BASIS+('' if f=='index.html' else f)
     act='werkgebied.html' if f.startswith('rijschool-') else 'rijlessen.html' if f in('rijangst-faalangst.html','aanmelden.html') else f
@@ -221,8 +222,8 @@ def pagina(f,t,d,b):
 {b}
 </main>
 <footer><div class="w"><div class="vt"><div>{LOGO}<p style="margin-top:22px">Rijden is vertrouwen opbouwen.</p></div><div><h2>Navigatie</h2><ul>{li(MENU)}</ul></div><div><h2>Werkgebied</h2><ul>{li([(sl(s),s) for s in STAD])}</ul></div><div><h2>Contact</h2><ul>{li([(TL,TEL),('mailto:'+MAIL,MAIL),(WA,'WhatsApp')])}</ul><h2 style="margin-top:26px">Juridisch</h2><ul>{li([('algemene-voorwaarden.html','Algemene voorwaarden'),('privacyverklaring.html','Privacyverklaring'),('cookiebeleid.html','Cookiebeleid')])}</ul></div></div><div class="on"><span>RIVO Rijschool</span><span>KvK 93373961</span><span>Btw NL005018451B27</span></div></div></footer>
-<a class="wa" href="{WA}">WhatsApp</a>
-<div class="balk"><a href="{WA}">WhatsApp</a><a href="proefles.html">Proefles aanvragen</a></div>
+<a class="wa" href="{WA}">{BEL}WhatsApp</a>
+<div class="balk"><a class="gr" href="{WA}">{BEL}WhatsApp</a><a href="proefles.html">Proefles aanvragen</a></div>
 <script src="{V('script.js')}"></script>
 </body>
 </html>
