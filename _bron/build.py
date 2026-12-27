@@ -17,7 +17,7 @@ PAK=[('RIVO Start',20,1799,'Een goede basis om te beginnen met rijlessen.'),
 ('RIVO Gevorderd',45,3299,'Voor leerlingen die meer oefentijd willen om hun rijvaardigheid te versterken.'),
 ('RIVO Premium',50,3599,'Voor leerlingen die extra veel oefentijd en begeleiding willen.')]
 # uitgelichte pakketten: naam -> (css-klasse, label)
-LABEL={'RIVO Groei':('licht','POPULAIR'),'RIVO Plus':('top','POPULAIRSTE KEUZE')}
+LABEL={'RIVO Plus':('top','POPULAIRSTE KEUZE')}
 # termijnen per 10 rijlesuren; de som moet gelijk zijn aan de pakketprijs
 TERMIJN={'RIVO Start':[900,899],'RIVO Groei':[800,800,799],'RIVO Plus':[770]*3+[389],'RIVO Compleet':[750]*3+[749],'RIVO Gevorderd':[733]*4+[367],'RIVO Premium':[720]*4+[719]}
 for m,n,p,_ in PAK: assert sum(TERMIJN[m])==p and len(TERMIJN[m])==-(-n//10),m
