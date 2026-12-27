@@ -1,7 +1,7 @@
 # Bouwt de website van Rijschool RIVO. Draaien vanuit de hoofdmap: python3 _bron/build.py
 import hashlib,json,shutil,urllib.parse,os,re
 from datetime import date
-BASIS='https://rijschoolrivo.github.io/'      # wijzigen naar https://www.rijschoolrivo.nl/ zodra het domein is gekoppeld
+BASIS='https://rijschoolrivo.nl/'
 GOOGLE_REVIEWS=''                              # link naar het Google-bedrijfsprofiel; de sectie Ervaringen verschijnt zodra dit is ingevuld
 TEL='06 18 68 35 60'; TL='tel:+31618683560'; MAIL='info@rijschoolrivo.nl'
 wa=lambda t:'https://wa.me/31618683560?text='+urllib.parse.quote(t)
@@ -272,4 +272,5 @@ for f,(t,d,b) in pg.items(): open(f,'w').write(pagina(f,t,d,b).replace('href="in
 vandaag=date.today().isoformat()
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASIS}{"" if f=="index.html" else f}</loc><lastmod>{vandaag}</lastmod></url>\n' for f in pg if f not in('404.html','algemene-voorwaarden.html'))+'</urlset>\n')
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASIS}sitemap.xml\n')
+open('CNAME','w').write('rijschoolrivo.nl\n')      # eigen domein voor GitHub Pages
 print(len(pg),'paginas')
