@@ -140,3 +140,6 @@ h2~.pak,.lead+.pak{margin-top:60px}
 .keus2 .link{display:inline-block;padding:4px 0}@media(max-width:700px){.plan{padding:24px 22px}}
 /* telefoon: hele V in beeld, minder lege ruimte */
 @media(max-width:700px){section{padding:56px 0}.hero{padding:0}.hero .art{width:min(56%,230px);margin:20px auto 40px}.hero .tk{padding-top:36px}.autom .rij{gap:28px}}
+.pak .voor span{font-weight:400;color:var(--t)}.noot+.noot{margin-top:14px}
+.reken{max-width:860px;margin-top:28px;border:1px solid var(--l)!important;border-radius:14px;background:#fff;padding:0 26px}.reken summary{padding:18px 0;font-size:1.02rem}.reken p{padding:0 0 14px}.reken li{display:grid;grid-template-columns:150px 1fr;gap:4px 18px;padding:12px 0;border-top:1px solid var(--l)}.reken b{font-weight:600}.reken span{color:var(--t)}.reken strong{color:var(--z);font-weight:600}.reken ul{padding-bottom:10px}
+@media(max-width:700px){.reken{padding:0 20px}.reken li{grid-template-columns:1fr}}
