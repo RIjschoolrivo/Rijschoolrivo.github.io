@@ -10,15 +10,17 @@ eur=lambda n:'€\u00a0'+f'{n:,}'.replace(',','.')
 # Zet een liggende foto van minimaal 2000 pixels breed neer als _bron/hero.jpg; die vervangt dan de tekening bovenaan de homepage
 FOTO=' style="--foto:linear-gradient(90deg,#142d4edd 25%,#142d4e55),url(assets/hero.jpg)"' if os.path.exists('_bron/hero.jpg') else ''
 # naam, rijlesuren, prijs inclusief btw, omschrijving. Prijzen op de hele site komen hiervandaan
-PAK=[('RIVO Start',20,1849,'Een goede basis om te beginnen met rijlessen.'),
-('RIVO Groei',30,2499,'Voor leerlingen die hun rijvaardigheid verder willen ontwikkelen.'),
-('RIVO Plus',35,2799,'Voor leerlingen die een goede balans zoeken tussen voldoende oefentijd en persoonlijke begeleiding.'),
-('RIVO Compleet',40,3099,'Een uitgebreid pakket voor leerlingen die zich goed willen voorbereiden op het praktijkexamen.'),
-('RIVO Gevorderd',45,3399,'Voor leerlingen die meer oefentijd willen om hun rijvaardigheid te versterken.'),
-('RIVO Premium',50,3699,'Voor leerlingen die extra veel oefentijd en begeleiding willen.')]
-POPULAIR='RIVO Plus'
+PAK=[('RIVO Start',20,1799,'Een goede basis om te beginnen met rijlessen.'),
+('RIVO Groei',30,2399,'Voor leerlingen die hun rijvaardigheid verder willen ontwikkelen.'),
+('RIVO Plus',35,2699,'Voor leerlingen die een goede balans zoeken tussen voldoende oefentijd en persoonlijke begeleiding.'),
+('RIVO Compleet',40,2999,'Een uitgebreid pakket voor leerlingen die zich goed willen voorbereiden op het praktijkexamen.'),
+('RIVO Gevorderd',45,3299,'Voor leerlingen die meer oefentijd willen om hun rijvaardigheid te versterken.'),
+('RIVO Premium',50,3599,'Voor leerlingen die extra veel oefentijd en begeleiding willen.')]
+# uitgelichte pakketten: naam -> (css-klasse, label)
+LABEL={'RIVO Groei':('licht','POPULAIR'),'RIVO Plus':('top','POPULAIRSTE KEUZE')}
+peruur=lambda p,n:'€\u00a0'+'{},{:02d}'.format(*divmod((p*200+n)//(2*n),100))
 # termijnen per 10 rijlesuren; de som moet gelijk zijn aan de pakketprijs
-TERMIJN={'RIVO Start':[925,924],'RIVO Groei':[833]*3,'RIVO Plus':[800]*3+[399],'RIVO Compleet':[775]*3+[774],'RIVO Gevorderd':[755]*4+[379],'RIVO Premium':[740]*4+[739]}
+TERMIJN={'RIVO Start':[900,899],'RIVO Groei':[800,800,799],'RIVO Plus':[770]*3+[389],'RIVO Compleet':[750]*3+[749],'RIVO Gevorderd':[733]*4+[367],'RIVO Premium':[720]*4+[719]}
 for m,n,p,_ in PAK: assert sum(TERMIJN[m])==p and len(TERMIJN[m])==-(-n//10),m
 STAD=['Amsterdam','Amstelveen','Zaandam','Diemen','Landsmeer']
 sl=lambda s:f'rijschool-{s.lower()}.html'
@@ -59,8 +61,8 @@ vink=lambda x:'<ul class="vink">'+''.join(f'<li>{a}</li>' for a in x)+'</ul>'
 def paks():
     r=''
     for m,n,p,d in PAK:
-        top=m==POPULAIR
-        r+=(f'<article{" class=top" if top else ""}>'+('<p class="label">POPULAIRSTE KEUZE</p>' if top else '')+f'<h3>{m}</h3><p class="uur">{n} uur</p><p class="prijs">{eur(p)}</p><p class="btw">inclusief btw</p><p class="voor">{eur(n*70+590-p)} voordeel</p><p class="om">{d}</p>'
+        kl,lab=LABEL.get(m,('',''));top=kl=='top'
+        r+=(f'<article{f" class={kl}" if kl else ""}>'+(f'<p class="label">{lab}</p>' if lab else '')+f'<h3>{m}</h3><p class="uur">{n} uur</p><p class="prijs">{eur(p)}</p><p class="btw">inclusief btw</p><p class="pu"><strong>{peruur(p,n)}</strong> per lesuur, incl. examen en toets</p><p class="voor">{eur(n*70+590-p)} voordeel</p><p class="om">{d}</p>'
           +vink([f'{n} rijlesuren van 60 minuten','Keuze uit automaat of schakel','Eén CBR-tussentijdse toets','Eén CBR-praktijkexamen','Persoonlijke begeleiding','Betaling in termijnen mogelijk','Gratis proefles'])+f'<a class="k{"" if top else " lijn"}" href="proefles.html?pakket={n}">Kies {m}</a></article>')
     return f'<div class="pak">{r}</div>'
 def slot(t='Klaar om de weg op te gaan?',s='Zet vandaag de eerste stap richting jouw rijbewijs. Bij RIVO helpen we je graag op weg.'):
@@ -134,7 +136,7 @@ f'''<section class="kop"><div class="w"><p class="boven">Pakketten &amp; Tarieve
 <section class="lichtgrijs"><div class="w">{paks()}</div></section>
 <section class="zwart termijn" id="termijnen"><div class="w"><div class="twee"><h2>Jouw rijopleiding, op jouw tempo én binnen jouw budget</h2><div class="zacht"><p>Een rijopleiding is een belangrijke investering in jezelf. Bij RIVO Rijschool begrijpen we dat je niet altijd het volledige pakketbedrag in één keer wilt of kunt betalen.</p><p>Daarom bieden we bij al onze rijlespakketten de mogelijkheid om in termijnen te betalen. Zo hoef je niet het volledige bedrag vooraf te voldoen, maar kun je de kosten spreiden over meerdere overzichtelijke betaalmomenten.</p><p>We werken met betaalmomenten per 10 rijlesuren. De volgende termijn betaal je voordat je aan de volgende reeks rijlessen begint.</p><p>Dit geeft je meer financiële ruimte, duidelijkheid en comfort tijdens jouw rijopleiding. Je weet vooraf waar je aan toe bent en kunt je volledig richten op het behalen van je rijbewijs.</p></div></div>
 <ul class="drie">{''.join(f'<li>{ico(i)}<h3>{t}</h3><p>{x}</p></li>' for t,x,i in [('Meer financiële ruimte','Je hoeft niet het volledige pakketbedrag in één keer te betalen.',EURO),('Overzichtelijke betaalmomenten','Je betaalt per 10 rijlesuren en weet vooraf wanneer de volgende betaling verwacht wordt.',USP[2][1]),('Comfortabel en flexibel','Je kunt kiezen voor een rijlespakket dat past bij jouw leerbehoefte en budget, zonder het volledige bedrag vooraf te hoeven betalen.',USP[3][1])])}</ul>
-<div class="schema"><h3>Zo betaal je in termijnen</h3><p class="zacht">Bij de start betaal je de eerste 10 rijlesuren. De volgende 10 betaal je vóór rijlesuur 11, en zo verder.</p>{termijnen()}<p class="zacht kl">Een rijlesuur is 60 minuten. Bij RIVO Plus en RIVO Gevorderd is de laatste termijn lager, omdat die voor 5 rijlesuren is.</p></div>
+<div class="schema"><h3>Zo betaal je in termijnen</h3><p class="zacht">Bij de start betaal je de eerste 10 rijlesuren. De volgende 10 betaal je vóór rijlesuur 11, en zo verder. Elke betaling moet zijn voldaan voordat het volgende lesblok begint.</p>{termijnen()}<p class="zacht kl">Een rijlesuur is 60 minuten. Bij RIVO Plus en RIVO Gevorderd is de laatste termijn lager, omdat die voor 5 rijlesuren is.</p></div>
 <div class="vraagt"><div><h3>Vragen over termijnbetalingen?</h3><p class="zacht">Wil je meer weten over de mogelijkheden? Neem gerust contact met ons op. We leggen je graag uit hoe de betalingen werken.</p></div><a class="k" href="contact.html">Neem contact op</a></div></div></section>
 <section class="grijs balkje" aria-label="Goed om te weten"><div class="w"><ul class="info">{''.join(f'<li>{ico(i)}<span>{t}</span></li>' for t,i in [('Alle pakketprijzen zijn inclusief btw.',EURO),('Je kunt kiezen tussen automaat en schakel.',USP[1][1]),('Bij ieder pakket zijn één tussentijdse toets en één praktijkexamen inbegrepen.',TOETS),('Rijlessen duren minimaal 90 minuten.',KLOK),('Extra rijlessen kunnen indien nodig apart worden bijgeboekt.','<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>')])}</ul></div></section>
 <section><div class="w"><h2>Losse tarieven</h2><div class="tarief" style="margin-top:40px">{dl('Rijlessen',[('Proefles',50),('Rijles van 60 minuten',70)])}{dl('Examens en toetsen',[('CBR-praktijkexamen',350),('Faalangstexamen',350),('BNOR-examen',350),('Tussentijdse toets (TTT)',240),('Proefexamen bij de rijschool','Gratis')])}</div><p class="noot zacht">Neem je na de proefles een pakket? Dan is de proefles gratis. Een proefles helpt om te bepalen welk pakket het beste bij je past.</p></div></section>
