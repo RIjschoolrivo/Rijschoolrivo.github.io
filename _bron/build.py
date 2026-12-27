@@ -73,7 +73,7 @@ def eind(knop):
 form=lambda s,x:f'<form data-soort="{s}" action="https://formsubmit.co/{MAIL}" method="post">{x}</form>'
 PF=form('proefles',veld('voornaam','Voornaam','text','given-name','Vul je voornaam in.')+veld('achternaam','Achternaam','text','family-name','Vul je achternaam in.')+veld('telefoon','Telefoonnummer','tel','tel','Vul je telefoonnummer in.')+veld('email','E-mailadres','email','email','Vul je e-mailadres in.')
  +radio('rijopleiding','Gewenste rijopleiding',['Automaat','Schakel'],'Kies automaat of schakel.')+radio('rijervaring','Rijervaring',['Beginner','Ervaring'],'Kies wat het beste bij je past.')
- +'<div class="h"><label for="pakket">Gewenst rijlespakket</label><select id="pakket" name="pakket"><option>Weet ik nog niet</option>'+''.join(f'<option data-n="{n}">{n} lesuren, {eur(p)}</option>' for n,p in PAK)+'<option>Losse lessen</option></select></div>'
+ +'<p class="h gekozen" hidden></p><input type="hidden" name="pakket" value="" data-pakketten="'+'|'.join(f'{n}={n} lesuren, {eur(p)}' for n,p in PAK)+'">'
  +radio('contact','Hoe mogen we contact opnemen?',['Telefoon','WhatsApp','E-mail'],'Kies hoe we contact mogen opnemen.')
  +'<div class="h"><label for="opmerking">Opmerkingen (niet verplicht)</label><textarea id="opmerking" name="opmerking"></textarea></div>'+eind('Verstuur aanvraag'))
 CF=form('contact',veld('naam','Naam','text','name','Vul je naam in.','h')+veld('email','E-mailadres','email','email','Vul je e-mailadres in.')+veld('telefoon','Telefoonnummer','tel','tel','',False)+'<div class="h"><label for="bericht">Je vraag</label><textarea id="bericht" name="bericht" required aria-describedby="f-bericht" data-leeg="Schrijf je vraag op."></textarea><p class="fout" id="f-bericht"></p></div>'+eind('Verstuur bericht'))

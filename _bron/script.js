@@ -12,9 +12,10 @@
     const meld = f.querySelector('.meld'), knop = f.querySelector('[type=submit]'), tekst = knop.textContent;
     let bezig = false;
     f.noValidate = true;
-    // pakket en rijopleiding alvast invullen vanuit de link, bijvoorbeeld proefles.html?pakket=30
+    // wie via 'Pakket aanvragen' komt (proefles.html?pakket=30) ziet zijn keuze staan en stuurt die mee
     const q = new URLSearchParams(location.search);
-    if (f.pakket && q.get('pakket')) for (const o of f.pakket.options) if (o.dataset.n === q.get('pakket')) o.selected = true;
+    const keus = f.pakket?.dataset.pakketten.split('|').map(x => x.split('=')).find(x => x[0] === q.get('pakket'));
+    if (keus) { f.pakket.value = keus[1]; const g = f.querySelector('.gekozen'); g.textContent = 'Je vraagt dit pakket aan: ' + keus[1] + '.'; g.hidden = false; }
     if (q.get('les')) f.querySelectorAll('[name=rijopleiding]').forEach(r => r.checked = r.value.toLowerCase() === q.get('les'));
     const fouttekst = e => {
       if (e.validity.valueMissing) return e.dataset.leeg || 'Vul dit veld in.';

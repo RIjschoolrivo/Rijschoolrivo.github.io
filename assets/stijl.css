@@ -85,3 +85,4 @@ footer{background:var(--z);color:#fff;padding:80px 0 36px;font-size:.97rem}.vt{d
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .klein{margin-top:18px;font-size:.98rem}.zwart.hero .klein{color:#c6d1e0}
 .hero.foto{background:#142d4e var(--foto) center/cover}.hero.foto .w{grid-template-columns:1fr}.hero.foto .tk{max-width:640px}
+.gekozen{background:var(--g);border-radius:10px;padding:14px 18px;font-weight:600}.gekozen[hidden]{display:none}
