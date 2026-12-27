@@ -10,6 +10,11 @@
   const MAIL = 'https://formsubmit.co/ajax/info@rijschoolrivo.nl', WA = 'https://wa.me/31618683560?text=';
   document.querySelectorAll('form[data-soort]').forEach(f => {
     const meld = f.querySelector('.meld'), knop = f.querySelector('[type=submit]'), tekst = knop.textContent;
+    const TEKST = {
+      proefles: { groet: 'Hallo RIVO, ik wil graag een proefles aanvragen.', onderwerp: 'Proeflesaanvraag van ', klaar: 'Je aanvraag is verstuurd.' },
+      begeleiding: { groet: 'Hallo RIVO, ik wil graag mijn situatie bespreken.', onderwerp: 'Aanvraag begeleiding van ', klaar: 'Je aanvraag is verstuurd.' },
+      contact: { groet: 'Hallo RIVO, ik heb een vraag.', onderwerp: 'Vraag van ', klaar: 'Je bericht is verstuurd.' },
+    }[f.dataset.soort];
     let bezig = false;
     f.noValidate = true;
     // wie via 'Pakket aanvragen' komt (proefles.html?pakket=30) ziet zijn keuze staan en stuurt die mee
@@ -17,6 +22,7 @@
     const keus = f.pakket?.dataset.pakketten.split('|').map(x => x.split('=')).find(x => x[0] === q.get('pakket'));
     if (keus) { f.pakket.value = keus[1]; const g = f.querySelector('.gekozen'); g.textContent = 'Je vraagt dit pakket aan: ' + keus[1] + '.'; g.hidden = false; }
     if (q.get('les')) f.querySelectorAll('[name=rijopleiding]').forEach(r => r.checked = r.value.toLowerCase() === q.get('les'));
+    if (q.get('begeleiding')) f.querySelectorAll('[name=begeleiding]').forEach(r => r.checked = r.value.toLowerCase() === q.get('begeleiding').toLowerCase());
     const fouttekst = e => {
       if (e.validity.valueMissing) return e.dataset.leeg || 'Vul dit veld in.';
       if (e.type === 'email' && !/^\S+@\S+\.\S{2,}$/.test(e.value)) return 'Vul een geldig e-mailadres in, zoals naam@voorbeeld.nl.';
@@ -39,7 +45,7 @@
     f.querySelector('[data-wa]')?.addEventListener('click', e => {
       e.preventDefault(); meld.hidden = true;
       if (!alles()) return;
-      const t = (f.dataset.soort === 'proefles' ? 'Hallo RIVO, ik wil graag een proefles aanvragen.' : 'Hallo RIVO, ik heb een vraag.') + '\n\n' + Object.entries(gegevens()).map(([k, v]) => k + ': ' + v).join('\n');
+      const t = TEKST.groet + '\n\n' + Object.entries(gegevens()).map(([k, v]) => k + ': ' + v).join('\n');
       location.href = WA + encodeURIComponent(t);
     });
 
@@ -52,14 +58,14 @@
       try {
         const d = gegevens();
         const r = await fetch(MAIL, { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ...d, _replyto: d.Email, _subject: (f.dataset.soort === 'proefles' ? 'Proeflesaanvraag van ' : 'Vraag van ') + (d.Voornaam || d.Naam), _template: 'table' }) });
+          body: JSON.stringify({ ...d, _replyto: d.Email, _subject: TEKST.onderwerp + (d.Voornaam || d.Naam), _template: 'table' }) });
         const a = await r.json();
         if (!r.ok || String(a.success) !== 'true') throw new Error(a.message || r.status);
         const ok = document.createElement('div');
         ok.className = 'ok'; ok.tabIndex = -1; ok.setAttribute('role', 'status');
         const h = document.createElement('h2'), p = document.createElement('p');
         h.textContent = 'Bedankt, ' + (d.Voornaam || d.Naam) + '!';
-        p.textContent = (f.dataset.soort === 'proefles' ? 'Je aanvraag is verstuurd.' : 'Je bericht is verstuurd.') + ' We nemen contact met je op. Heb je haast? Bel of app dan 06 18 68 35 60.';
+        p.textContent = TEKST.klaar + ' We nemen contact met je op. Heb je haast? Bel of app dan 06 18 68 35 60.';
         p.style.marginTop = '12px'; ok.append(h, p); f.replaceWith(ok); ok.focus();
       } catch (x) {
         fout('Versturen is niet gelukt. Je gegevens staan er nog. Probeer het opnieuw, kies "Verstuur via WhatsApp" of bel 06 18 68 35 60.');
