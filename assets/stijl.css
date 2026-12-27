@@ -138,3 +138,5 @@ h2~.pak,.lead+.pak{margin-top:60px}
 .uurtel{background:var(--g);border-radius:14px;padding:24px 26px;margin-top:28px}.uurtel dl{margin:10px 0}.uurtel dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #dcdcd6}.uurtel dd{font-weight:600}.uurtel p{color:var(--t)}
 .echt{margin:40px 0 0}.echt img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px}
 .keus2 .link{display:inline-block;padding:4px 0}@media(max-width:700px){.plan{padding:24px 22px}}
+/* telefoon: hele V in beeld, minder lege ruimte */
+@media(max-width:700px){section{padding:56px 0}.hero{padding:0}.hero .art{width:min(56%,230px);margin:20px auto 40px}.hero .tk{padding-top:36px}.autom .rij{gap:28px}}
