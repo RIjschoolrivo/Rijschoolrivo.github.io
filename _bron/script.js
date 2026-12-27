@@ -5,9 +5,9 @@
   b.addEventListener('click', () => zet(b.getAttribute('aria-expanded') !== 'true'));
   addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) { zet(false); b.focus(); } });
 }
-// Formulieren: controleren, dan versturen per e-mail (FormSubmit) of WhatsApp
+// Formulieren: controleren, dan versturen per e-mail (eigen Google-script) of WhatsApp
 {
-  const MAIL = 'https://formsubmit.co/ajax/info@rijschoolrivo.nl', WA = 'https://wa.me/31618683560?text=';
+  const MAIL = 'https://script.google.com/macros/s/AKfycbwEzMCjqXBWStXRgg9agN919gIR9RGS_AV39vjG03k0ulEedgnnr3K-30N3n3RWwl81/exec', WA = 'https://wa.me/31618683560?text=';
   document.querySelectorAll('form[data-soort]').forEach(f => {
     const meld = f.querySelector('.meld'), knop = f.querySelector('[type=submit]'), tekst = knop.textContent;
     const TEKST = {
@@ -57,8 +57,8 @@
       const stop = new AbortController(), klok = setTimeout(() => stop.abort(), 20000);
       try {
         const d = gegevens();
-        const r = await fetch(MAIL, { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ...d, _replyto: d.Email, _subject: TEKST.onderwerp + (d.Voornaam || d.Naam), _template: 'table' }) });
+        const r = await fetch(MAIL, { method: 'POST', signal: stop.signal, // zonder eigen headers: Google Apps Script staat die niet toe
+          body: JSON.stringify({ ...d, _subject: TEKST.onderwerp + (d.Voornaam || d.Naam) }) });
         const a = await r.json();
         if (!r.ok || String(a.success) !== 'true') throw new Error(a.message || r.status);
         const ok = document.createElement('div');
