@@ -1,0 +1,69 @@
+// Mobiel menu
+{
+  const b = document.querySelector('.burger'), m = document.querySelector('.menu');
+  const zet = o => { b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Menu sluiten' : 'Menu openen'); m.classList.toggle('open', o); };
+  b.addEventListener('click', () => zet(b.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) { zet(false); b.focus(); } });
+}
+// Formulieren: controleren, dan versturen per e-mail (FormSubmit) of WhatsApp
+{
+  const MAIL = 'https://formsubmit.co/ajax/info@rijschoolrivo.nl', WA = 'https://wa.me/31618683560?text=';
+  document.querySelectorAll('form[data-soort]').forEach(f => {
+    const meld = f.querySelector('.meld'), knop = f.querySelector('[type=submit]'), tekst = knop.textContent;
+    let bezig = false;
+    f.noValidate = true;
+    // pakket en rijopleiding alvast invullen vanuit de link, bijvoorbeeld proefles.html?pakket=30
+    const q = new URLSearchParams(location.search);
+    if (f.pakket && q.get('pakket')) for (const o of f.pakket.options) if (o.dataset.n === q.get('pakket')) o.selected = true;
+    if (q.get('les')) f.querySelectorAll('[name=rijopleiding]').forEach(r => r.checked = r.value.toLowerCase() === q.get('les'));
+    const fouttekst = e => {
+      if (e.validity.valueMissing) return e.dataset.leeg || 'Vul dit veld in.';
+      if (e.type === 'email' && !/^\S+@\S+\.\S{2,}$/.test(e.value)) return 'Vul een geldig e-mailadres in, zoals naam@voorbeeld.nl.';
+      if (e.type === 'tel' && e.value.trim() && !/^(\+|00)?\d{10,14}$/.test(e.value.replace(/[\s\-().]/g, ''))) return 'Vul een geldig telefoonnummer in, zoals 06 12345678.';
+      if (e.required && !e.value.trim()) return e.dataset.leeg || 'Vul dit veld in.';
+      return '';
+    };
+    const controleer = e => {
+      const vak = document.getElementById('f-' + e.name), t = fouttekst(e);
+      if (vak) vak.textContent = t;
+      e.setAttribute('aria-invalid', !!t);
+      return !t;
+    };
+    const velden = () => [...f.elements].filter(e => e.name && !e.name.startsWith('_') && e.type !== 'radio').concat([...f.querySelectorAll('[type=radio]')].filter((r, i, a) => a.findIndex(x => x.name === r.name) === i));
+    const alles = () => { const slecht = velden().filter(e => !controleer(e)); if (slecht[0]) slecht.sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1)[0].focus(); return !slecht.length; };
+    f.addEventListener('change', e => { if (e.target.name && !e.target.name.startsWith('_')) controleer(e.target.type === 'radio' ? f.querySelector(`[name=${e.target.name}]`) : e.target); });
+    const gegevens = () => { const d = {}; for (const [k, v] of new FormData(f)) if (!k.startsWith('_') && k !== 'akkoord' && String(v).trim()) d[k[0].toUpperCase() + k.slice(1)] = String(v).trim(); return d; };
+    const fout = t => { meld.textContent = t; meld.hidden = false; meld.focus(); };
+
+    f.querySelector('[data-wa]')?.addEventListener('click', e => {
+      e.preventDefault(); meld.hidden = true;
+      if (!alles()) return;
+      const t = (f.dataset.soort === 'proefles' ? 'Hallo RIVO, ik wil graag een proefles aanvragen.' : 'Hallo RIVO, ik heb een vraag.') + '\n\n' + Object.entries(gegevens()).map(([k, v]) => k + ': ' + v).join('\n');
+      location.href = WA + encodeURIComponent(t);
+    });
+
+    f.addEventListener('submit', async e => {
+      e.preventDefault(); meld.hidden = true;
+      if (bezig || !alles()) return;
+      if (f._honey.value) return;
+      bezig = true; knop.disabled = true; knop.textContent = 'Bezig met versturen…';
+      const stop = new AbortController(), klok = setTimeout(() => stop.abort(), 20000);
+      try {
+        const d = gegevens();
+        const r = await fetch(MAIL, { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...d, _replyto: d.Email, _subject: (f.dataset.soort === 'proefles' ? 'Proeflesaanvraag van ' : 'Vraag van ') + (d.Voornaam || d.Naam), _template: 'table' }) });
+        const a = await r.json();
+        if (!r.ok || String(a.success) !== 'true') throw new Error(a.message || r.status);
+        const ok = document.createElement('div');
+        ok.className = 'ok'; ok.tabIndex = -1; ok.setAttribute('role', 'status');
+        const h = document.createElement('h2'), p = document.createElement('p');
+        h.textContent = 'Bedankt, ' + (d.Voornaam || d.Naam) + '!';
+        p.textContent = (f.dataset.soort === 'proefles' ? 'Je aanvraag is verstuurd.' : 'Je bericht is verstuurd.') + ' We nemen contact met je op. Heb je haast? Bel of app dan 06 18 68 35 60.';
+        p.style.marginTop = '12px'; ok.append(h, p); f.replaceWith(ok); ok.focus();
+      } catch (x) {
+        fout('Versturen is niet gelukt. Je gegevens staan er nog. Probeer het opnieuw, kies "Verstuur via WhatsApp" of bel 06 18 68 35 60.');
+        bezig = false; knop.disabled = false; knop.textContent = tekst;
+      } finally { clearTimeout(klok); }
+    });
+  });
+}
