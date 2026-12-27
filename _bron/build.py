@@ -8,7 +8,7 @@ wa=lambda t:'https://wa.me/31618683560?text='+urllib.parse.quote(t)
 WA=wa('Hallo RIVO, ik heb een vraag over rijlessen.')
 eur=lambda n:'€\u00a0'+f'{n:,}'.replace(',','.')
 # Zet een liggende foto van minimaal 2000 pixels breed neer als _bron/hero.jpg; die vervangt dan de tekening bovenaan de homepage
-FOTO=' style="--foto:linear-gradient(90deg,#111d 25%,#1115),url(assets/hero.jpg)"' if os.path.exists('_bron/hero.jpg') else ''
+FOTO=' style="--foto:linear-gradient(90deg,#142d4edd 25%,#142d4e55),url(assets/hero.jpg)"' if os.path.exists('_bron/hero.jpg') else ''
 PAK=[(20,1925),(25,2249),(30,2559),(40,3179)]
 STAD=['Amsterdam','Amstelveen','Zaandam','Diemen','Landsmeer']
 sl=lambda s:f'rijschool-{s.lower()}.html'
@@ -21,11 +21,11 @@ ico=lambda p:f'<svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg>'
 USP=[('Persoonlijke begeleiding','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-4 3-6 6.500-6s6 2 6.500 6M16 11l2 2 4-4"/>'),('Automaat en schakel','<circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><path d="M5 7v10M12 7v10M19 7v5H5"/>'),('Flexibel betalen in termijnen','<rect x="3" y="5" width="18" height="16" rx="1.500"/><path d="M3 10h18M8 2.500v5M16 2.500v5M8.500 15.500l2.500 2.200 4.500-4.200"/>'),('Lessen op jouw eigen tempo','<path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="14" r="1.500"/>')]
 # beelden bij de lessen, getekend rond het onderwerp
 B={'schakel':'<svg viewBox="0 0 300 200" role="img" aria-label="Schakelpatroon van een handgeschakelde auto"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M70 48V152M150 48V152M230 48V152M70 100H230"/></g><circle cx="150" cy="100" r="17" fill="#f97316"/><g fill="#fff" font-family="Poppins,sans-serif" font-weight="700" font-size="25" text-anchor="middle"><text x="70" y="32">1</text><text x="70" y="186">2</text><text x="150" y="32">3</text><text x="150" y="186">4</text><text x="230" y="32">5</text><text x="230" y="186">R</text></g></svg>',
-'automaat':'<svg viewBox="0 0 300 200" role="img" aria-label="Keuzehendel van een automaat met de standen P, R, N en D"><rect x="222" y="66" width="68" height="68" rx="6" fill="#f97316"/><g fill="#fff" font-family="Poppins,sans-serif" font-weight="700" font-size="42" text-anchor="middle"><text x="42" y="115" opacity=".5">P</text><text x="113" y="115" opacity=".5">R</text><text x="184" y="115" opacity=".5">N</text><text x="256" y="115" fill="#111">D</text></g></svg>',
-'beginner':'<svg viewBox="0 0 300 200" role="img" aria-label="Lesbord met een L"><rect x="85" y="35" width="130" height="130" rx="6" fill="#f97316"/><path d="M127 66V134H178" fill="none" stroke="#111" stroke-width="20"/></svg>',
+'automaat':'<svg viewBox="0 0 300 200" role="img" aria-label="Keuzehendel van een automaat met de standen P, R, N en D"><rect x="222" y="66" width="68" height="68" rx="6" fill="#f97316"/><g fill="#fff" font-family="Poppins,sans-serif" font-weight="700" font-size="42" text-anchor="middle"><text x="42" y="115" opacity=".5">P</text><text x="113" y="115" opacity=".5">R</text><text x="184" y="115" opacity=".5">N</text><text x="256" y="115" fill="#142d4e">D</text></g></svg>',
+'beginner':'<svg viewBox="0 0 300 200" role="img" aria-label="Lesbord met een L"><rect x="85" y="35" width="130" height="130" rx="6" fill="#f97316"/><path d="M127 66V134H178" fill="none" stroke="#142d4e" stroke-width="20"/></svg>',
 'angst':'<svg viewBox="0 0 300 200" role="img" aria-label="Een onrustige lijn die overgaat in een rustige lijn"><path d="M6 100L22 60L36 142L52 44L68 150L84 62L98 132L112 78L126 116Q138 88 152 100T182 100T212 100Q224 96 238 100H294" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="287" cy="100" r="13" fill="#f97316"/></svg>'}
 HERO='''<svg viewBox="-30 -190 552 610" role="img" aria-label="Een lesauto rijdt omhoog over het vinkje uit het logo van RIVO"><path fill="#f97316" d="M0 0H120L212 230L371.200 -168H491.200L264 400H160Z"/>
-<g class="auto"><rect x="-39" y="-46" width="78" height="16" rx="6" fill="#111111"/><rect x="-33" y="-72" width="66" height="144" rx="20" fill="#fff"/><path d="M-25-30Q0-42 25-30L20-8H-20Z" fill="#111111"/><path d="M-20 38H20L24 54Q0 60-24 54Z" fill="#111111"/><path d="M-27-22L-23-4V32L-27 44ZM27-22L23-4V32L27 44Z" fill="#111111"/><rect x="-13" y="2" width="26" height="26" rx="2" fill="#f97316"/><path d="M-4.500 8V21.500H6" fill="none" stroke="#111" stroke-width="4.500"/></g></svg>'''
+<g class="auto"><rect x="-39" y="-46" width="78" height="16" rx="6" fill="#142d4e"/><rect x="-33" y="-72" width="66" height="144" rx="20" fill="#fff"/><path d="M-25-30Q0-42 25-30L20-8H-20Z" fill="#142d4e"/><path d="M-20 38H20L24 54Q0 60-24 54Z" fill="#142d4e"/><path d="M-27-22L-23-4V32L-27 44ZM27-22L23-4V32L27 44Z" fill="#142d4e"/><rect x="-13" y="2" width="26" height="26" rx="2" fill="#f97316"/><path d="M-4.500 8V21.500H6" fill="none" stroke="#142d4e" stroke-width="4.500"/></g></svg>'''
 
 FAQ=[('Hoe kan ik beginnen met rijlessen?','Vraag een proefles aan via het formulier of stuur een WhatsApp. We bespreken je ervaring en je wensen, en plannen daarna je eerste les.'),
 ('Kan ik eerst een proefles volgen?','Ja. Een proefles kost € 50. Neem je daarna een pakket, dan is de proefles gratis.'),
@@ -56,7 +56,7 @@ kop=lambda h,p,k='':f'<section class="kop"><div class="w"><h1>{h}</h1><p class="
 def kaart():
     P={'Zaandam':(150,95,'end',-18),'Landsmeer':(330,120,'start',18),'Amsterdam':(300,265,'start',18),'Diemen':(405,340,'start',18),'Amstelveen':(215,430,'end',-18)}
     g=''.join(f'<a href="{sl(s)}" aria-label="Rijschool {s}"><circle cx="{x}" cy="{y}" r="10"/><text x="{x+d}" y="{y+7}" text-anchor="{a}">{s}</text></a>' for s,(x,y,a,d) in P.items())
-    return f'<div class="kaart"><svg viewBox="0 0 540 500" role="group" aria-label="Schematische kaart van het werkgebied"><ellipse cx="292" cy="272" rx="98" ry="92" fill="none" stroke="#55555e" stroke-width="7"/><path d="M0 215C120 190 170 205 270 212S420 190 540 215" fill="none" stroke="#33333a" stroke-width="22"/>{g}<g style="opacity:.75"><text x="28" y="250" style="font-size:15px">Noordzeekanaal en IJ</text><text x="205" y="385" style="font-size:15px">Ring A10</text></g></svg></div>'
+    return f'<div class="kaart"><svg viewBox="0 0 540 500" role="group" aria-label="Schematische kaart van het werkgebied"><ellipse cx="292" cy="272" rx="98" ry="92" fill="none" stroke="#5c7ba3" stroke-width="7"/><path d="M0 215C120 190 170 205 270 212S420 190 540 215" fill="none" stroke="#2b4a75" stroke-width="22"/>{g}<g style="opacity:.75"><text x="28" y="250" style="font-size:15px">Noordzeekanaal en IJ</text><text x="205" y="385" style="font-size:15px">Ring A10</text></g></svg></div>'
 plaatsen='<ul class="plaats">'+''.join(f'<li><a href="{sl(s)}">{s}<span>Bekijk rijles in {s}</span></a></li>' for s in STAD)+'</ul>'
 
 def veld(n,l,t='text',ac='',leeg='',req=True,h=''):
@@ -156,7 +156,7 @@ def pagina(f,t,d,b):
 <meta name="description" content="{d}">{no}
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASIS}assets/deel.png">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#142d4e">
 <link rel="icon" href="assets/icoon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icoon.png">
 <link rel="preload" href="assets/poppins-bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/stijl.css">{s}
