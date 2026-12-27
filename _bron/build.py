@@ -56,13 +56,12 @@ vink=lambda x:'<ul class="vink">'+''.join(f'<li>{a}</li>' for a in x)+'</ul>'
 
 def paks(k='h2'):
     keuze=f'''<div class="soort"><div><p class="badge">Steeds populairder</p><{k} class="slim">AUTOMAAT – DE SLIMME KEUZE VAN NU</{k}><p class="zacht">Geen koppeling of schakelen: meer rust tijdens het rijden en meer aandacht voor het verkeer.</p></div>
-<fieldset><legend>Waarin wil je lessen?</legend><div class="wissel"><label><input type="radio" name="soort" value="automaat" checked autocomplete="off"><span>Automaat<small>Aanbevolen</small></span></label><label><input type="radio" name="soort" value="schakel" autocomplete="off"><span>Schakel<small>Zelfde prijs</small></span></label></div>
-<div class="plus" aria-live="polite"><div data-toon="automaat">{vink(["Comfortabel in stadsverkeer en files","Minder handelingen, eenvoudiger beginnen","De motor slaat niet af bij het wegrijden","Meer aandacht voor fietsers en verkeersborden","Klaar voor elektrisch rijden"])}</div><p class="regel" data-toon="schakel" hidden>Schakelrijlessen volg je voor dezelfde prijs. Twijfel je? Dan bespreken we het bij je proefles.</p></div></fieldset></div>'''
+{vink(["Comfortabel in stadsverkeer en files","Minder handelingen, eenvoudiger beginnen","De motor slaat niet af bij het wegrijden","Meer aandacht voor fietsers en verkeersborden","Klaar voor elektrisch rijden"])}</div>'''
     r=''
     for m,n,p in PAK:
         kl,lab=LABEL.get(m,('',''));top=kl=='top'
         r+=(f'<article{f" class={kl}" if kl else ""}>'+(f'<p class="label">{lab}</p>' if lab else '')+f'<h3>{m}</h3><p class="uur">{n} uur</p><p class="prijs">{eur(p)}</p><p class="btw">inclusief btw</p><p class="voor">{eur(n*70+590-p)} voordeel</p>'
-          +vink([f'{n} rijlesuren van 60 minuten','Beschikbaar in automaat en schakel','Eén CBR-tussentijdse toets','Eén CBR-praktijkexamen','Persoonlijke begeleiding','Betaling in termijnen mogelijk','Gratis proefles'])+f'<a class="k{"" if top else " lijn"}" href="proefles.html?pakket={n}&amp;les=automaat" data-pakket="{n}" aria-label="{m} kiezen in automaat">Kies automaat</a></article>')
+          +vink([f'{n} rijlesuren van 60 minuten','Beschikbaar in automaat en schakel','Eén CBR-tussentijdse toets','Eén CBR-praktijkexamen','Persoonlijke begeleiding','Betaling in termijnen mogelijk','Gratis proefles'])+f'<a class="k{"" if top else " lijn"}" href="proefles.html?pakket={n}&amp;les=automaat" aria-label="{m} kiezen in automaat">Kies automaat</a><a class="link ook" href="proefles.html?pakket={n}&amp;les=schakel" aria-label="{m} kiezen in schakel">Of kies schakel</a></article>')
     return f'<div class="pakketten">{keuze}<div class="pak">{r}</div></div>'
 def slot(t='Klaar om de weg op te gaan?',s='Zet vandaag de eerste stap richting jouw rijbewijs. Bij RIVO helpen we je graag op weg.'):
     return f'<section class="grijs slot"><div class="w"><div><h2>{t}</h2><p class="zacht lead">{s}</p></div><div class="kn">{PR}<a class="k lijn" href="contact.html">Neem contact op</a></div></div></section>'
