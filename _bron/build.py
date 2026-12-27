@@ -33,12 +33,12 @@ FAQ=[('Hoe kan ik beginnen met rijlessen?','Vraag een proefles aan via het formu
 ('In welke plaatsen geeft RIVO rijles?','In Amsterdam, Amstelveen, Zaandam, Diemen en Landsmeer.'),
 ('Kan ik rijlessen volgen als ik rijangst heb?','Ja. We beginnen rustig, op een plek waar jij je prettig voelt, en bouwen het stap voor stap op. Ook voor je praktijkexamen kun je kiezen voor een faalangstexamen.'),
 ('Welke rijlespakketten zijn beschikbaar?','Er zijn vier pakketten: '+', '.join(f'{n} lessen voor {eur(p)}' for n,p in PAK[:-1])+f' en {PAK[-1][0]} lessen voor {eur(PAK[-1][1])}. Bij elk pakket horen het CBR-praktijkexamen en een tussentijdse toets.'),
-('Hoeveel rijlessen heb ik nodig?','Dat verschilt per persoon. Na de proefles krijg je een advies. Heb je later extra lessen nodig, dan boek je losse lessen bij.'),
+('Hoeveel rijlessen heb ik gemiddeld nodig?','Gemiddeld heeft een leerling ongeveer 41 tot 43 lesuren nodig om zich voor te bereiden op het praktijkexamen. Het daadwerkelijke aantal verschilt per persoon en is afhankelijk van je rijervaring, leertempo en verkeersinzicht.\nBij RIVO duren rijlessen minimaal 90 minuten. Tijdens de proefles bekijken we jouw startniveau en geven we je een persoonlijk advies over het verwachte aantal rijlessen.\nHeb je later extra rijlessen nodig? Dan kun je eenvoudig losse lessen bijboeken.'),
 ('Vanaf welke leeftijd mag ik lessen?','Je mag rijlessen nemen vanaf 16,5 jaar. Theorie-examen doen kan vanaf 16 jaar en praktijkexamen vanaf 17 jaar.'),
 ('Wat is een tussentijdse toets (TTT)?','Dat is een oefenexamen bij het CBR. Je ervaart hoe een examen verloopt en weet daarna waar je nog aan moet werken.'),
 ('Wat is een BNOR-examen?','Dat is een nader onderzoek naar je rijvaardigheid. Je krijgt ermee te maken als je binnen vijf jaar vier keer bent gezakt voor je praktijkexamen.'),
 ('Hoe kan ik contact opnemen?',f'Bel of app {TEL}, of mail naar {MAIL}.')]
-det=lambda qs:''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in qs)
+det=lambda qs:''.join(f'<details><summary>{q}</summary><p>{a.replace(chr(10),"</p><p>")}</p></details>' for q,a in qs)
 punten=lambda x:'<ul class="punten">'+''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a,b in x)+'</ul>'
 vink=lambda x:'<ul class="vink">'+''.join(f'<li>{a}</li>' for a in x)+'</ul>'
 
