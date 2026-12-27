@@ -57,7 +57,7 @@ vink=lambda x:'<ul class="vink">'+''.join(f'<li>{a}</li>' for a in x)+'</ul>'
 def paks(k='h2'):
     keuze=f'''<div class="soort"><div><p class="badge">Steeds populairder</p><{k} class="slim">AUTOMAAT – DE SLIMME KEUZE VAN NU</{k}><p class="zacht">Geen koppeling of schakelen: meer rust tijdens het rijden en meer aandacht voor het verkeer.</p></div>
 <fieldset><legend>Waarin wil je lessen?</legend><div class="wissel"><label><input type="radio" name="soort" value="automaat" checked autocomplete="off"><span>Automaat<small>Aanbevolen</small></span></label><label><input type="radio" name="soort" value="schakel" autocomplete="off"><span>Schakel<small>Zelfde prijs</small></span></label></div>
-<p class="regel" aria-live="polite" data-automaat="Met een automaatrijbewijs (code 78) mag je alleen in een automaat rijden, niet in een schakelauto." data-schakel="Met een schakelrijbewijs mag je in een schakelauto en in een automaat rijden.">Met een automaatrijbewijs (code 78) mag je alleen in een automaat rijden, niet in een schakelauto.</p></fieldset></div>'''
+<div class="plus" aria-live="polite"><div data-toon="automaat">{vink(["Comfortabel in stadsverkeer en files","Minder handelingen, eenvoudiger beginnen","Klaar voor elektrisch rijden"])}</div><p class="regel" data-toon="schakel" hidden>Schakelrijlessen volg je voor dezelfde prijs. Twijfel je? Dan bespreken we het bij je proefles.</p></div></fieldset></div>'''
     r=''
     for m,n,p in PAK:
         kl,lab=LABEL.get(m,('',''));top=kl=='top'
@@ -126,7 +126,7 @@ kop('Rijlessen die bij jou passen','In een automaat of schakelauto, voor beginne
 dl=lambda t,x:f'<div><h3>{t}</h3><dl>'+''.join(f'<div><dt>{a}</dt><dd>{b if isinstance(b,str) else eur(b)}</dd></div>' for a,b in x)+'</dl></div>'
 TOETS='<rect x="4.500" y="4" width="15" height="17.500" rx="2"/><path d="M9 2.500H15V6H9ZM8.500 13.500L11 16L15.500 10.500"/>'
 EURO='<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500A4.500 4.500 0 1 0 15.500 15.500M6.500 11H12.500M6.500 13.500H12"/>'
-PFAQ=[('Kan ik kiezen tussen automaat en schakel?','Ja. Bij RIVO Rijschool kun je kiezen voor rijlessen in een automaat of schakelauto. De pakketprijs is voor beide hetzelfde.'),
+PFAQ=[('Kan ik kiezen tussen automaat en schakel?','Ja. Bij RIVO Rijschool kun je kiezen voor rijlessen in een automaat of schakelauto. De pakketprijs is voor beide hetzelfde. Met een automaatrijbewijs (code 78) mag je alleen in een automaat rijden, met een schakelrijbewijs in allebei.'),
 ('Kan ik mijn rijlespakket in termijnen betalen?','Ja. Bij ieder pakket is termijnbetaling mogelijk. Je betaalt per 10 rijlesuren. De volgende termijn moet betaald zijn voordat je aan de volgende reeks rijlessen begint.'),
 ('Zijn het praktijkexamen en de tussentijdse toets inbegrepen?','Ja. Bij alle zes pakketten zijn één CBR-tussentijdse toets en één CBR-praktijkexamen inbegrepen.'),
 ('Hoe lang duurt een rijles?','Bij RIVO Rijschool duren rijlessen minimaal 90 minuten. Zo is er voldoende tijd om rustig te oefenen en nieuwe vaardigheden te ontwikkelen.'),
