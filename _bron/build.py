@@ -18,7 +18,6 @@ PAK=[('RIVO Start',20,1799,'Een goede basis om te beginnen met rijlessen.'),
 ('RIVO Premium',50,3599,'Voor leerlingen die extra veel oefentijd en begeleiding willen.')]
 # uitgelichte pakketten: naam -> (css-klasse, label)
 LABEL={'RIVO Groei':('licht','POPULAIR'),'RIVO Plus':('top','POPULAIRSTE KEUZE')}
-peruur=lambda p,n:'€\u00a0'+'{},{:02d}'.format(*divmod((p*200+n)//(2*n),100))
 # termijnen per 10 rijlesuren; de som moet gelijk zijn aan de pakketprijs
 TERMIJN={'RIVO Start':[900,899],'RIVO Groei':[800,800,799],'RIVO Plus':[770]*3+[389],'RIVO Compleet':[750]*3+[749],'RIVO Gevorderd':[733]*4+[367],'RIVO Premium':[720]*4+[719]}
 for m,n,p,_ in PAK: assert sum(TERMIJN[m])==p and len(TERMIJN[m])==-(-n//10),m
@@ -62,7 +61,7 @@ def paks():
     r=''
     for m,n,p,d in PAK:
         kl,lab=LABEL.get(m,('',''));top=kl=='top'
-        r+=(f'<article{f" class={kl}" if kl else ""}>'+(f'<p class="label">{lab}</p>' if lab else '')+f'<h3>{m}</h3><p class="uur">{n} uur</p><p class="prijs">{eur(p)}</p><p class="btw">inclusief btw</p><p class="pu"><strong>{peruur(p,n)}</strong> per lesuur, incl. examen en toets</p><p class="voor">{eur(n*70+590-p)} voordeel</p><p class="om">{d}</p>'
+        r+=(f'<article{f" class={kl}" if kl else ""}>'+(f'<p class="label">{lab}</p>' if lab else '')+f'<h3>{m}</h3><p class="uur">{n} uur</p><p class="prijs">{eur(p)}</p><p class="btw">inclusief btw</p><p class="voor">{eur(n*70+590-p)} voordeel</p><p class="om">{d}</p>'
           +vink([f'{n} rijlesuren van 60 minuten','Keuze uit automaat of schakel','Eén CBR-tussentijdse toets','Eén CBR-praktijkexamen','Persoonlijke begeleiding','Betaling in termijnen mogelijk','Gratis proefles'])+f'<a class="k{"" if top else " lijn"}" href="proefles.html?pakket={n}">Kies {m}</a></article>')
     return f'<div class="pak">{r}</div>'
 def slot(t='Klaar om de weg op te gaan?',s='Zet vandaag de eerste stap richting jouw rijbewijs. Bij RIVO helpen we je graag op weg.'):
