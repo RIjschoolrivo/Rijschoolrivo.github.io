@@ -84,7 +84,7 @@ def eind(knop):
 <input class="val" type="text" name="_honey" id="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="meld h" role="alert" tabindex="-1" hidden></p>
 <div class="kn h" style="margin-top:4px"><button class="k" type="submit">{knop}</button><button class="k groen" type="button" data-wa>Verstuur via WhatsApp</button></div>'''
-form=lambda s,x:f'<form data-soort="{s}" action="mailto:{MAIL}" method="post" enctype="text/plain">{x}</form>'
+form=lambda s,x:f'<noscript><p class="meld" style="margin-bottom:24px">Dit formulier werkt alleen met JavaScript. Mail naar <a class="link" href="mailto:{MAIL}">{MAIL}</a> of bel <a class="link" href="{TL}">{TEL}</a>.</p></noscript><form data-soort="{s}" method="post">{x}</form>'
 PF=form('proefles',veld('voornaam','Voornaam','text','given-name','Vul je voornaam in.')+veld('achternaam','Achternaam','text','family-name','Vul je achternaam in.')+veld('telefoon','Telefoonnummer','tel','tel','Vul je telefoonnummer in.')+veld('email','E-mailadres','email','email','Vul je e-mailadres in.')
  +radio('rijopleiding','Gewenste rijopleiding',['Automaat','Schakel'],'Kies automaat of schakel.')+radio('rijervaring','Rijervaring',['Beginner','Ervaring'],'Kies wat het beste bij je past.')
  +'<p class="h gekozen" hidden></p><input type="hidden" name="pakket" value="" data-pakketten="'+'|'.join(f'{n}={m}, {n} rijlesuren, {eur(p)}' for m,n,p in PAK)+'">'
