@@ -17,7 +17,7 @@ section{padding:104px 0}.grijs{background:var(--g)}.zwart{background:var(--z);co
 .k{display:inline-block;font:600 1rem/1.2 Inter,sans-serif;text-decoration:none;text-align:center;padding:16px 28px;border-radius:99px;border:2px solid var(--a);background:var(--a);color:var(--z);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .k:hover{background:var(--a2);border-color:var(--a2);color:#fff}
 .k.lijn{background:transparent;color:inherit;border-color:currentColor}.k.lijn:hover{background:var(--z);color:#fff;border-color:var(--z)}.zwart .k.lijn:hover{background:#fff;color:var(--z);border-color:#fff}
-.k[disabled]{opacity:.6;cursor:progress}.kn{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.k.groen{background:#25d366;border-color:#25d366;color:var(--z)}.k.groen:hover{background:#1fbd5a;border-color:#1fbd5a;color:var(--z)}.k[disabled]{opacity:.6;cursor:progress}.kn{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .link{font-weight:600;color:var(--a2);text-underline-offset:4px}.zwart .link{color:var(--al)}
 /* navigatie */
 .nav{position:sticky;top:0;z-index:20;background:var(--z);color:#fff}
