@@ -90,6 +90,7 @@ PF=form('proefles',veld('voornaam','Voornaam','text','given-name','Vul je voorna
  +radio('rijopleiding','Gewenste rijopleiding',['Automaat','Schakel'],'Kies automaat of schakel.')+radio('rijervaring','Rijervaring',['Beginner','Ervaring'],'Kies wat het beste bij je past.')
  +'<p class="h gekozen" hidden></p><input type="hidden" name="pakket" value="" data-pakketten="'+'|'.join(f'{n}={m}, {n} rijlesuren, {eur(p)}' for m,n,p in PAK)+'">'
  +radio('contact','Hoe mogen we contact opnemen?',['Telefoon','WhatsApp','E-mail'],'Kies hoe we contact mogen opnemen.')
+ +'<div class="h"><label for="gevonden">Hoe heb je ons gevonden? (niet verplicht)</label><select id="gevonden" name="gevonden"><option value="">Maak een keuze</option>'+''.join(f'<option>{x}</option>' for x in ['Google','Instagram','TikTok','Facebook','Via iemand die ik ken','Poster of flyer','Anders'])+'</select></div>'
  +'<div class="h"><label for="opmerking">Opmerkingen (niet verplicht)</label><textarea id="opmerking" name="opmerking"></textarea></div>'+eind('Verstuur aanvraag'))
 CF=form('contact',veld('naam','Naam','text','name','Vul je naam in.','h')+veld('email','E-mailadres','email','email','Vul je e-mailadres in.')+veld('telefoon','Telefoonnummer','tel','tel','',False)+'<div class="h"><label for="bericht">Je vraag</label><textarea id="bericht" name="bericht" required aria-describedby="f-bericht" data-leeg="Schrijf je vraag op."></textarea><p class="fout" id="f-bericht"></p></div>'+eind('Verstuur bericht'))
 
