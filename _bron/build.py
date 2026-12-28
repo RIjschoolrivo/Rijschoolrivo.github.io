@@ -17,7 +17,7 @@ PAK=[('RIVO Start',20,1799),
 ('RIVO Gevorderd',45,3299),
 ('RIVO Premium',50,3599)]
 # uitgelichte pakketten: naam -> (css-klasse, label)
-LABEL={'RIVO Plus':('top','POPULAIRSTE KEUZE')}
+LABEL={'RIVO Plus':('top','AANBEVOLEN')}
 STAD=['Amsterdam','Amstelveen','Zaandam','Diemen','Landsmeer','Badhoevedorp']
 sl=lambda s:f'rijschool-{s.lower()}.html'
 MENU=[('index.html','Home'),('over-rivo.html','Over RIVO'),('rijlessen.html','Rijlessen'),('pakketten.html','Pakketten & Tarieven'),('werkgebied.html','Werkgebied'),('veelgestelde-vragen.html','Veelgestelde vragen'),('contact.html','Contact')]
