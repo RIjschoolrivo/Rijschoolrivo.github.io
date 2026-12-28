@@ -55,7 +55,7 @@ section{padding:104px 0}.grijs{background:var(--g)}.zwart{background:var(--z);co
 .pak .vink{margin:18px 0 28px;border-top:1px solid var(--l);padding-top:16px}.pak .k{margin-top:auto}
 .kop .vink{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:26px;font-weight:600}
 .termijn .drie{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px}.drie svg{width:44px;height:44px;fill:none;stroke:var(--a);stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}.drie p{color:#c6d1e0;margin-top:8px}
-.vraagt{display:flex;justify-content:space-between;align-items:center;gap:28px 48px;border-top:1px solid #46648c;margin-top:56px;padding-top:40px}.vraagt p{margin-top:8px;max-width:62ch}.vraagt .k{flex:none}
+.vraagt{display:flex;justify-content:space-between;align-items:center;gap:28px 48px;border-top:1px solid #46648c;margin-top:56px;padding-top:40px}.vraagt p{margin-top:8px;max-width:62ch}.vraagt .k{flex:none}.vraagt .kn{margin-top:0;flex:none}.vraagt strong{display:block;margin-top:12px}
 .tarief{display:grid;grid-template-columns:1fr 1fr;gap:64px}.tarief dl{margin-top:16px}.tarief div+div>h3{margin-top:40px}.tarief>div+div>h3{margin-top:0}.tarief dl div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--l)}.tarief dd{font-weight:600;white-space:nowrap}
 .noot{margin-top:28px;max-width:70ch}
 /* stappen */
