@@ -157,3 +157,4 @@ h2~.pak,.lead+.pak{margin-top:60px}
 @media(max-width:700px){.jur dl div{grid-template-columns:1fr}}
 .kop:has(.brieflogo) h1{align-self:end}.kop:has(.brieflogo) .lead{align-self:start}.kop:has(.brieflogo) .w{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:center}.brieflogo{grid-column:2;grid-row:1/3}.brieflogo svg{display:block;width:210px;height:auto}
 @media(max-width:700px){.kop:has(.brieflogo) :is(h1,.lead){align-self:flex-start}.kop:has(.brieflogo) .w{display:flex;flex-direction:column;align-items:flex-start}.brieflogo{order:-1;margin-bottom:28px}.brieflogo svg{width:140px}}
+.uurtel dd{white-space:nowrap;flex:none}.uurtel dl{margin-bottom:0}.uurtel dl div:last-child{border-bottom:0;padding-bottom:0}
