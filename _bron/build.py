@@ -1,5 +1,5 @@
 # Bouwt de website van Rijschool RIVO. Draaien vanuit de hoofdmap: python3 _bron/build.py
-import hashlib,json,shutil,urllib.parse,os,re
+import hashlib,html,json,shutil,urllib.parse,os,re
 from datetime import date
 BASIS='https://rijschoolrivo.nl/'
 GOOGLE_REVIEWS=''                              # link naar het Google-bedrijfsprofiel; de sectie Ervaringen verschijnt zodra dit is ingevuld
@@ -267,7 +267,7 @@ def pagina(f,t,d,b):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {'<base href="/">' if f=='404.html' else ''}<title>{t}</title>
 <meta name="description" content="{d}">{no}
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">%%HREFLANG%%
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASIS}assets/deel.png">
 <meta name="theme-color" content="#172b46">
 <link rel="icon" href="{V('icoon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icoon.png">
@@ -276,7 +276,7 @@ def pagina(f,t,d,b):
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
-<header class="nav"><div class="w"><a class="logo" href="index.html" aria-label="Rijschool RIVO, naar home">{LOGO}</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu openen"><i></i><i></i><i></i></button><nav class="menu" id="menu" aria-label="Hoofdmenu">{m}{PR}</nav></div></header>
+<header class="nav"><div class="w"><a class="logo" href="index.html" aria-label="Rijschool RIVO, naar home">{LOGO}</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu openen"><i></i><i></i><i></i></button><nav class="menu" id="menu" aria-label="Hoofdmenu">{m}{PR}</nav>%%TAAL%%</div></header>
 <main id="inhoud">
 {b}
 </main>
@@ -290,9 +290,62 @@ def pagina(f,t,d,b):
 os.makedirs('assets',exist_ok=True)
 for x in os.listdir('_bron'):
     if x.endswith(('.woff','.css','.js','.png','.jpg')) or x=='icoon.svg': shutil.copy('_bron/'+x,'assets/'+x)
-for f,(t,d,b) in pg.items(): open(f,'w').write(pagina(f,t,d,b).replace('href="index.html"','href="./"'))
+# Engelse versie: elke gewone pagina komt ook in en/, vertaald met _bron/engels.json.
+# Getallen staan daar als #, zodat een prijs maar op een plek hoeft te veranderen. Ontbreekt een vertaling, dan stopt het bouwen.
+ALLEEN_NL=('algemene-voorwaarden.html','privacyverklaring.html','cookiebeleid.html','404.html')
+ENGELS=json.load(open('_bron/engels.json'))
+GETAL=re.compile(r'\d[\d.]*\d|\d')
+ZELFDE=re.compile(r'https?://\S+|RIVO \w+|Rijschool R(IVO|ivo)|KvK \d+|Btw \w+|info@\S+|width=.*|website|Home|WhatsApp|Google|Instagram|TikTok|Facebook|noindex|nl_NL|%%\w+%%|#\w+|'+'|'.join(STAD))
+mist=set()
+def vert(s):
+    k=re.sub(r'\s+',' ',html.unescape(s).replace('\u00a0',' ')).strip()
+    if not re.search('[A-Za-z]{2}|[A-Z]\\d',k): return re.sub(r'€[ \u00a0](\d+)(?:\.(\d{3}))?',lambda m:'€'+m[1]+(','+m[2] if m[2] else ''),s)   # losse bedragen
+    n=GETAL.sub('#',k)
+    if n not in ENGELS:
+        if not ZELFDE.fullmatch(k): mist.add(n)
+        return s
+    g=iter(re.sub(r'\.(?=\d{3}(\D|$))',',',x) for x in GETAL.findall(k))
+    uit=html.escape(re.sub('#',lambda _:next(g),ENGELS[n]),quote=False).replace('"','&quot;')
+    return s[:len(s)-len(s.lstrip())]+uit+s[len(s.rstrip()):]
+def ld_en(x):
+    if isinstance(x,list): return [ld_en(y) for y in x]
+    if isinstance(x,dict): return {k:('\n'.join(html.unescape(vert(z)) for z in v.split('\n')) if k in('text','description','slogan') or k=='name' and x.get('@type')=='Question' else ld_en(v)) for k,v in x.items()}
+    return x
+def link_en(m):
+    h=m[1]
+    if h.startswith('assets/') or h in ALLEEN_NL: h='../'+h
+    elif h.startswith('/aanmelden'): h=h[1:].replace('aanmelden','aanmelden.html')
+    elif '?text=' in h or '?subject=' in h:
+        a,q=h[:h.index('=')+1],h[h.index('=')+1:]
+        h=a+urllib.parse.quote(html.unescape(vert(urllib.parse.unquote(q))))
+    return f'href="{h}"'
+def engels(f,s):
+    s=re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',lambda m:m[1]+json.dumps(ld_en(json.loads(m[2])),ensure_ascii=False)+m[3],s,flags=re.S)
+    s=re.sub(r'<option>([^<]+)</option>',r'<option value="\1">\1</option>',s)      # de mail aan RIVO houdt de Nederlandse waarden
+    s=re.sub(r'data-pakketten="([^"]+)"',lambda m:'data-pakketten="'+re.sub(r'€\u00a0(\d+)\.(\d+)',r'€\1,\2',m[1].replace('rijlesuren','lesson hours'))+'"',s)
+    s=re.sub(r'(aria-label|alt|data-leeg|content)="([^"]+)"',lambda m:f'{m[1]}="{vert(m[2])}"',s)
+    delen=re.split(r'(<script\b.*?</script>)',s,flags=re.S)
+    s=''.join(x if x.startswith('<script') else re.sub(r'>([^<]+)<',lambda m:'>'+vert(m[1])+'<',x) for x in delen)
+    s=re.sub(r'href="([^"]+)"',link_en,s).replace('src="assets/','src="../assets/').replace('url(assets/','url(../assets/')
+    u=BASIS+('' if f=='index.html' else f)
+    s=s.replace(f'href="{u}">%%',f'href="{u.replace(BASIS,BASIS+"en/")}">%%').replace(f'property="og:url" content="{u}"',f'property="og:url" content="{u.replace(BASIS,BASIS+"en/")}"')
+    return s.replace('<html lang="nl">','<html lang="en">').replace('content="nl_NL"','content="en_GB"')
+def taal(f,s,en):
+    # knop NL | EN en de verwijzing voor zoekmachines
+    p='' if f=='index.html' else f; los=f in ALLEEN_NL
+    a=(('../'+p),(p or './')) if en else ((p or './'),'en/'+('' if los else p))
+    if f=='404.html': a=('./','en/')
+    kn=lambda i,t,n:f'<a href="{a[i]}" lang="{t}" hreflang="{t}" aria-label="{n}"{" aria-current=true" if (i==1)==en else ""}>{t.upper()}</a>'
+    s=s.replace('%%TAAL%%',f'<div class="taal" role="group" aria-label="{"Language" if en else "Taal"}">{kn(0,"nl","NL, Nederlands")}<span aria-hidden="true">|</span>{kn(1,"en","EN, English")}</div>')
+    return s.replace('%%HREFLANG%%','' if los else ''.join(f'<link rel="alternate" hreflang="{h}" href="{BASIS}{m}{p}">' for h,m in(('nl',''),('en','en/'),('x-default',''))))
+os.makedirs('en',exist_ok=True)
+for f,(t,d,b) in pg.items():
+    s=pagina(f,t,d,b).replace('href="index.html"','href="./"')
+    open(f,'w').write(taal(f,s,False))
+    if f not in ALLEEN_NL: open('en/'+f,'w').write(taal(f,engels(f,s),True))
+if mist: raise SystemExit('Geen Engelse vertaling in _bron/engels.json voor:\n'+'\n'.join(sorted(mist)))
 vandaag=date.today().isoformat()
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASIS}{"" if f=="index.html" else f}</loc><lastmod>{vandaag}</lastmod></url>\n' for f in pg if f!='404.html')+'</urlset>\n')
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASIS}{m}{"" if f=="index.html" else f}</loc><lastmod>{vandaag}</lastmod></url>\n' for m in('','en/') for f in pg if f!='404.html' and not(m and f in ALLEEN_NL))+'</urlset>\n')
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASIS}sitemap.xml\n')
 open('CNAME','w').write('rijschoolrivo.nl\n')      # eigen domein voor GitHub Pages
 print(len(pg),'paginas')

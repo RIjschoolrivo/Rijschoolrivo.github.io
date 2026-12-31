@@ -195,3 +195,8 @@ form[data-soort=proefles]{display:block}.fstap{display:grid;grid-template-column
 .hero .klein{text-wrap:balance}
 /* derde keuze (Adviseer mij) over de hele breedte */
 .fstap:first-of-type .keuze label:nth-child(3){grid-column:1/-1}
+/* knop NL | EN */
+.taal{display:flex;align-items:center;flex:none;font-weight:600;font-size:.95rem;color:#7f97b8}.taal a{display:grid;place-items:center;min-width:40px;min-height:44px;text-decoration:none;color:#c6d1e0}.taal a:hover{color:#fff}.taal [aria-current]{color:#fff;text-decoration:underline;text-decoration-color:var(--al);text-decoration-thickness:2px;text-underline-offset:7px}
+@media(max-width:1180px){.taal{margin-left:auto;order:1}.burger{margin-left:-12px;order:2}}
+@media(min-width:1181px) and (max-width:1330px){.nav .w{gap:16px;padding:0 20px}.menu{gap:16px;font-size:.9rem}.menu .k{padding:12px 16px}}
+[lang=en] .voortgang li::before{content:"Step " counter(v) ": "}

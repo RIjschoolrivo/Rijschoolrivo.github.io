@@ -1,7 +1,9 @@
+// Teksten in het Nederlands of, op de pagina's in en/, in het Engels
+const EN = document.documentElement.lang === 'en', T = (nl, en) => EN ? en : nl;
 // Mobiel menu
 {
   const b = document.querySelector('.burger'), m = document.querySelector('.menu');
-  const zet = o => { b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Menu sluiten' : 'Menu openen'); m.classList.toggle('open', o); };
+  const zet = o => { b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? T('Menu sluiten', 'Close menu') : T('Menu openen', 'Open menu')); m.classList.toggle('open', o); };
   b.addEventListener('click', () => zet(b.getAttribute('aria-expanded') !== 'true'));
   addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) { zet(false); b.focus(); } });
 }
@@ -23,23 +25,23 @@ document.querySelectorAll('.kies').forEach(k => {
   document.querySelectorAll('form[data-soort]').forEach(f => {
     const meld = f.querySelector('.meld'), knop = f.querySelector('[type=submit]'), tekst = knop.textContent;
     const TEKST = {
-      proefles: { groet: 'Hallo RIVO, ik wil graag een proefles aanvragen.', onderwerp: 'Proeflesaanvraag van ', klaar: 'Je aanvraag is verstuurd.' },
-      begeleiding: { groet: 'Hallo RIVO, ik wil graag mijn situatie bespreken.', onderwerp: 'Aanvraag begeleiding van ', klaar: 'Je aanvraag is verstuurd.' },
-      contact: { groet: 'Hallo RIVO, ik heb een vraag.', onderwerp: 'Vraag van ', klaar: 'Je bericht is verstuurd.' },
+      proefles: { groet: T('Hallo RIVO, ik wil graag een proefles aanvragen.', 'Hello RIVO, I would like to request a trial lesson.'), onderwerp: 'Proeflesaanvraag van ', klaar: T('Je aanvraag is verstuurd.', 'Your request has been sent.') },
+      begeleiding: { groet: T('Hallo RIVO, ik wil graag mijn situatie bespreken.', 'Hello RIVO, I would like to discuss my situation.'), onderwerp: 'Aanvraag begeleiding van ', klaar: T('Je aanvraag is verstuurd.', 'Your request has been sent.') },
+      contact: { groet: T('Hallo RIVO, ik heb een vraag.', 'Hello RIVO, I have a question.'), onderwerp: 'Vraag van ', klaar: T('Je bericht is verstuurd.', 'Your message has been sent.') },
     }[f.dataset.soort];
     let bezig = false;
     f.noValidate = true;
     // wie via 'Pakket aanvragen' komt (proefles.html?pakket=30) ziet zijn keuze staan en stuurt die mee
     const q = new URLSearchParams(location.search);
     const keus = f.pakket?.dataset.pakketten.split('|').map(x => x.split('=')).find(x => x[0] === q.get('pakket'));
-    if (keus) { f.pakket.value = keus[1]; const g = f.querySelector('.gekozen'); g.textContent = 'Je vraagt dit pakket aan: ' + keus[1] + '.'; g.hidden = false; }
+    if (keus) { f.pakket.value = keus[1]; const g = f.querySelector('.gekozen'); g.textContent = T('Je vraagt dit pakket aan: ', 'You are requesting this package: ') + keus[1] + '.'; g.hidden = false; }
     if (q.get('les')) f.querySelectorAll('[name=rijopleiding]').forEach(r => r.checked = r.value.toLowerCase() === q.get('les'));
     if (q.get('begeleiding')) f.querySelectorAll('[name=begeleiding]').forEach(r => r.checked = r.value.toLowerCase() === q.get('begeleiding').toLowerCase());
     const fouttekst = e => {
-      if (e.validity.valueMissing) return e.dataset.leeg || 'Vul dit veld in.';
-      if (e.type === 'email' && !/^\S+@\S+\.\S{2,}$/.test(e.value)) return 'Vul een geldig e-mailadres in, zoals naam@voorbeeld.nl.';
-      if (e.type === 'tel' && e.value.trim() && !/^(\+|00)?\d{10,14}$/.test(e.value.replace(/[\s\-().]/g, ''))) return 'Vul een geldig telefoonnummer in, zoals 06 12345678.';
-      if (e.required && !e.value.trim()) return e.dataset.leeg || 'Vul dit veld in.';
+      if (e.validity.valueMissing) return e.dataset.leeg || T('Vul dit veld in.', 'Fill in this field.');
+      if (e.type === 'email' && !/^\S+@\S+\.\S{2,}$/.test(e.value)) return T('Vul een geldig e-mailadres in, zoals naam@voorbeeld.nl.', 'Enter a valid email address, such as name@example.com.');
+      if (e.type === 'tel' && e.value.trim() && !/^(\+|00)?\d{10,14}$/.test(e.value.replace(/[\s\-().]/g, ''))) return T('Vul een geldig telefoonnummer in, zoals 06 12345678.', 'Enter a valid phone number, such as 06 12345678.');
+      if (e.required && !e.value.trim()) return e.dataset.leeg || T('Vul dit veld in.', 'Fill in this field.');
       return '';
     };
     const controleer = e => {
@@ -72,12 +74,15 @@ document.querySelectorAll('.kies').forEach(k => {
       if (ingedrukt) wacht.add(v); else controleer(v);
     });
     const gegevens = () => { const d = {}; for (const [k, v] of new FormData(f)) if (!k.startsWith('_') && k !== 'akkoord' && String(v).trim()) d[k[0].toUpperCase() + k.slice(1)] = String(v).trim(); return d; };
+    // WhatsApp-bericht van een Engelse klant: ook de vaste woorden in het Engels
+    const WOORD = { Pakket: 'Package', Rijopleiding: 'Course', Rijervaring: 'Experience', Opmerking: 'Comments', Voornaam: 'First name', Achternaam: 'Last name', Naam: 'Name', Telefoon: 'Phone', Contact: 'Contact by', Gevonden: 'Found via', Begeleiding: 'Help with', Bericht: 'Message', Automaat: 'Automatic', Schakel: 'Manual', 'Adviseer mij': 'Advise me', Ervaring: 'Experienced', Rijangst: 'Driving anxiety', Faalangst: 'Fear of failure', Allebei: 'Both', 'Via iemand die ik ken': 'Someone I know', 'Poster of flyer': 'Poster or flyer', Anders: 'Other' };
+    const engels = t => EN && Object.hasOwn(WOORD, t) ? WOORD[t] : t;
     const fout = t => { meld.textContent = t; meld.hidden = false; meld.focus(); };
 
     f.querySelector('[data-wa]')?.addEventListener('click', e => {
       e.preventDefault(); meld.hidden = true;
       if (!alles()) return;
-      const t = TEKST.groet + '\n\n' + Object.entries(gegevens()).map(([k, v]) => k + ': ' + v).join('\n');
+      const t = TEKST.groet + '\n\n' + Object.entries(gegevens()).map(([k, v]) => engels(k) + ': ' + engels(v)).join('\n');
       location.href = WA + encodeURIComponent(t);
     });
 
@@ -86,31 +91,33 @@ document.querySelectorAll('.kies').forEach(k => {
       if (stappen[0] && !stappen[0].hidden) return verder(); // Enter in stap 1
       if (bezig || !alles()) return;
       if (f._honey.value) return;
-      bezig = true; knop.disabled = true; knop.textContent = 'Bezig met versturen…';
+      bezig = true; knop.disabled = true; knop.textContent = T('Bezig met versturen…', 'Sending…');
       const stop = new AbortController(), klok = setTimeout(() => stop.abort(), 20000);
       try {
         const d = gegevens();
         const r = await fetch(MAIL, { method: 'POST', signal: stop.signal, // zonder eigen headers: Google Apps Script staat die niet toe
-          body: JSON.stringify({ ...d, _subject: TEKST.onderwerp + (d.Voornaam || d.Naam) }) });
+          body: JSON.stringify({ ...d, ...(EN && { Taal: 'Engelse website' }), _subject: TEKST.onderwerp + (d.Voornaam || d.Naam) + (EN ? ' (Engelse website)' : '') }) });
         const a = await r.json();
         if (!r.ok || String(a.success) !== 'true') throw new Error(a.message || r.status);
         const ok = document.createElement('div');
         ok.className = 'ok'; ok.tabIndex = -1; ok.setAttribute('role', 'status');
         const h = document.createElement('h2'), p = document.createElement('p');
-        h.textContent = 'Bedankt, ' + (d.Voornaam || d.Naam) + '!';
-        p.textContent = TEKST.klaar + ' We nemen contact met je op. Heb je haast? Bel of app dan 06 18 68 35 60.';
+        h.textContent = T('Bedankt, ', 'Thank you, ') + (d.Voornaam || d.Naam) + '!';
+        p.textContent = TEKST.klaar + T(' We nemen contact met je op. Heb je haast? Bel of app dan 06 18 68 35 60.', ' We will contact you. In a hurry? Call or WhatsApp 06 18 68 35 60.');
         p.style.marginTop = '12px'; ok.append(h, p);
         if (stappen.length) {
           const rond = document.createElement('i'), k = document.createElement('h3'), l = document.createElement('ol');
-          rond.className = 'rond'; ok.classList.add('af'); ok.prepend(rond); k.textContent = 'Zo gaat het verder';
-          for (const x of ['We nemen contact met je op via ' + ({ Telefoon: 'telefoon', 'E-mail': 'e-mail' }[d.Contact] || d.Contact) + '.', 'We bespreken je ervaring en je wensen.', 'We plannen samen je proefles.']) l.append(Object.assign(document.createElement('li'), { textContent: x }));
+          rond.className = 'rond'; ok.classList.add('af'); ok.prepend(rond); k.textContent = T('Zo gaat het verder', 'What happens next');
+          for (const x of [T('We nemen contact met je op via ', 'We will contact you by ') + ({ Telefoon: T('telefoon', 'phone'), 'E-mail': T('e-mail', 'email') }[d.Contact] || d.Contact) + '.', T('We bespreken je ervaring en je wensen.', 'We discuss your experience and your wishes.'), T('We plannen samen je proefles.', 'We plan your trial lesson together.')]) l.append(Object.assign(document.createElement('li'), { textContent: x }));
           ok.append(k, l);
         }
         f.replaceWith(ok); ok.focus({ preventScroll: true }); ok.scrollIntoView();
       } catch (x) {
-        fout('Versturen is niet gelukt. Je gegevens staan er nog. Probeer het opnieuw, kies "Verstuur via WhatsApp" of bel 06 18 68 35 60.');
+        fout(T('Versturen is niet gelukt. Je gegevens staan er nog. Probeer het opnieuw, kies "Verstuur via WhatsApp" of bel 06 18 68 35 60.', 'Sending failed. Your details are still here. Try again, choose "Send via WhatsApp" or call 06 18 68 35 60.'));
         bezig = false; knop.disabled = false; knop.textContent = tekst;
       } finally { clearTimeout(klok); }
     });
   });
 }
+// Knop NL | EN: het gekozen pakket en de plek op de pagina blijven bewaard
+document.querySelectorAll('.taal a').forEach(a => a.addEventListener('click', () => { if (!a.hasAttribute('aria-current') && !/en\/$/.test(a.getAttribute('href'))) a.href = a.href.split(/[?#]/)[0] + location.search + location.hash; }));
