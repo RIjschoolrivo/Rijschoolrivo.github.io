@@ -2,7 +2,6 @@
 Rijschool RIVO vindt de privacy van leerlingen, klanten en websitebezoekers belangrijk. Wij gaan zorgvuldig om met persoonsgegevens en verwerken deze volgens de Algemene verordening gegevensbescherming (AVG) en andere toepasselijke privacywetgeving.
 De verantwoordelijke voor de verwerking van persoonsgegevens is:
 = Bedrijfsnaam | Rijschool RIVO
-= Vestigingsadres | Tefelenstraat 10, 1107 SL Amsterdam
 = KvK-nummer | 93373961
 = Btw-nummer | NL005018451B27
 = E-mailadres | info@rijschoolrivo.nl
@@ -143,7 +142,6 @@ Wij kunnen deze privacyverklaring aanpassen wanneer onze dienstverlening, websit
 
 # Contactgegevens Rijschool RIVO
 Rijschool RIVO – Rijden is vertrouwen opbouwen.
-= Adres | Tefelenstraat 10, 1107 SL Amsterdam
 = KvK-nummer | 93373961
 = Btw-nummer | NL005018451B27
 = E-mail | info@rijschoolrivo.nl
