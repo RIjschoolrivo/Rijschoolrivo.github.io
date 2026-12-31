@@ -264,7 +264,7 @@ def juridisch(f):
         elif k: h='h2' if k=='#' else 'h3';r.append(f'<{h}>{t}</{h}>')
         else: r.append(f'<p>{t}</p>')
     return J('<div class="jur">'+''.join(r)+(f'</{soort}>' if soort else '')+'</div>')
-pg['algemene-voorwaarden.html']=('Algemene voorwaarden | Rijschool RIVO','De algemene voorwaarden van Rijschool RIVO: over rijlessen, lespakketten, betalen, afzeggen, examens en jouw rechten.',kop('Algemene voorwaarden','Versie: 27 december 2026',BRIEF)+juridisch('algemene-voorwaarden.txt'))
+pg['algemene-voorwaarden.html']=('Algemene voorwaarden | Rijschool RIVO','De algemene voorwaarden van Rijschool RIVO: over rijlessen, lespakketten, betalen, afzeggen, examens en jouw rechten.',kop('Algemene voorwaarden','Versie: 31 december 2026',BRIEF)+juridisch('algemene-voorwaarden.txt'))
 pg['privacyverklaring.html']=('Privacyverklaring | Rijschool RIVO','Lees welke gegevens Rijschool RIVO verwerkt, waarom, hoe lang we ze bewaren en welke rechten je hebt.',kop('Privacyverklaring','Laatst gewijzigd: 27 december 2026',BRIEF)+juridisch('privacyverklaring.txt'))
 pg['cookiebeleid.html']=('Cookiebeleid | Rijschool RIVO','Deze website plaatst geen cookies en volgt je niet. Lees hier wat dat betekent.',kop('Cookiebeleid','Laatst gewijzigd: 27 december 2026')+juridisch('cookiebeleid.txt'))
 pg['404.html']=('Pagina niet gevonden | Rijschool RIVO','Deze pagina bestaat niet.',kop('Deze pagina bestaat niet','Misschien is de link veranderd. Vanaf de homepage vind je alles terug.','<div class="kn"><a class="k" href="index.html">Naar de homepage</a><a class="k lijn" href="contact.html">Neem contact op</a></div>'))
