@@ -121,3 +121,33 @@ document.querySelectorAll('.kies').forEach(k => {
 }
 // Knop NL | EN: het gekozen pakket en de plek op de pagina blijven bewaard
 document.querySelectorAll('.taal a').forEach(a => a.addEventListener('click', () => { if (!a.hasAttribute('aria-current') && !/en\/$/.test(a.getAttribute('href'))) a.href = a.href.split(/[?#]/)[0] + location.search + location.hash; }));
+// Lesplan: voorbeeldkaart van een verzonnen leerling
+document.querySelectorAll('.kaartje').forEach(k => {
+  const WOORD = { O: T('Onvoldoende', 'Insufficient'), M: T('Matig', 'Moderate'), V: T('Voldoende', 'Sufficient'), G: T('Goed', 'Good'), N: T('Nog niet gestart', 'Not started yet') };
+  const zet = (li, x) => { const b = li.querySelector('.b'); b.className = 'b ' + x; b.textContent = x === 'N' ? '' : x; li.querySelector('.sr').textContent = WOORD[x] + ' '; };
+  const letter = t => t < 0 ? 'N' : t < 3 ? 'O' : t < 8 ? 'M' : t < 15 ? 'V' : 'G', goed = o => o.x === 'V' || o.x === 'G';
+  const teken = () => {
+    const les = +k.querySelector('[name=les]:checked').value, automaat = k.querySelector('[name=auto]:checked').value === 'a', alles = [];
+    k.querySelectorAll('.fase').forEach(f => {
+      const deel = [];
+      f.querySelectorAll('li').forEach(li => {
+        li.hidden = automaat && 'schakel' in li.dataset; // koppelen en schakelen horen niet bij automaat
+        if (li.hidden) return;
+        const x = letter(les - li.dataset.start); zet(li, x); li.classList.toggle('niet', x === 'N'); deel.push({ n: li.firstElementChild.textContent, x });
+      });
+      const g = deel.filter(goed).length;
+      f.querySelector('.meter i').style.width = g / deel.length * 100 + '%';
+      f.querySelector('.tel').textContent = T(`${g} van ${deel.length} voldoende of goed`, `${g} of ${deel.length} sufficient or good`);
+      alles.push(...deel);
+    });
+    const g = alles.filter(goed).length, n = alles.filter(o => o.x !== 'N').length, st = document.createElement('strong');
+    st.textContent = T(`${g || n} van de ${alles.length}`, `${g || n} of ${alles.length}`);
+    k.querySelector('.stand').replaceChildren(st, ' ' + (!g ? T('onderdelen gestart. We beginnen rustig bij de basis.', 'skills started. We start calmly with the basics.') : T('onderdelen voldoende of goed. ', 'skills sufficient or good. ') + (g === alles.length ? T('We bespreken samen of Sara klaar is voor het praktijkexamen.', 'Together we discuss whether Sara is ready for the practical exam.') : T('De rest oefenen we verder.', 'We keep practising the rest.'))));
+    const zwak = ['O', 'M'].flatMap(x => alles.filter(o => o.x === x)).slice(0, 3).map(o => o.n);
+    k.querySelector('.volg ul').replaceChildren(...(zwak.length ? zwak : [T('Een examenroute rijden', 'Driving an exam route'), T('Laatste vragen bespreken', 'Discussing final questions')]).map(t => Object.assign(document.createElement('li'), { textContent: t })));
+    k.querySelectorAll('.oe li').forEach(li => zet(li, les >= +li.dataset.les ? li.dataset.letter : 'N'));
+  };
+  k.addEventListener('change', teken); addEventListener('pageshow', teken); teken();
+  const fasen = k.querySelectorAll('.fase'), knoppen = k.querySelectorAll('.fasekeus button');
+  knoppen.forEach((b, i) => b.addEventListener('click', () => { knoppen.forEach((x, j) => x.setAttribute('aria-pressed', i === j)); fasen.forEach((x, j) => x.classList.toggle('aan', i === j)); }));
+});
