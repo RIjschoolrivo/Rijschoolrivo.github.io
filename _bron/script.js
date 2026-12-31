@@ -35,7 +35,6 @@ document.querySelectorAll('.kies').forEach(k => {
     const q = new URLSearchParams(location.search);
     const keus = f.pakket?.dataset.pakketten.split('|').map(x => x.split('=')).find(x => x[0] === q.get('pakket'));
     if (keus) { f.pakket.value = keus[1]; const g = f.querySelector('.gekozen'); g.textContent = T('Je vraagt dit pakket aan: ', 'You are requesting this package: ') + keus[1] + '.'; g.hidden = false; }
-    if (q.get('les')) f.querySelectorAll('[name=rijopleiding]').forEach(r => r.checked = r.value.toLowerCase() === q.get('les'));
     if (q.get('begeleiding')) f.querySelectorAll('[name=begeleiding]').forEach(r => r.checked = r.value.toLowerCase() === q.get('begeleiding').toLowerCase());
     const fouttekst = e => {
       if (e.validity.valueMissing) return e.dataset.leeg || T('Vul dit veld in.', 'Fill in this field.');
@@ -75,7 +74,7 @@ document.querySelectorAll('.kies').forEach(k => {
     });
     const gegevens = () => { const d = {}; for (const [k, v] of new FormData(f)) if (!k.startsWith('_') && k !== 'akkoord' && String(v).trim()) d[k[0].toUpperCase() + k.slice(1)] = String(v).trim(); return d; };
     // WhatsApp-bericht van een Engelse klant: ook de vaste woorden in het Engels
-    const WOORD = { Pakket: 'Package', Rijopleiding: 'Course', Rijervaring: 'Experience', Opmerking: 'Comments', Voornaam: 'First name', Achternaam: 'Last name', Naam: 'Name', Telefoon: 'Phone', Contact: 'Contact by', Gevonden: 'Found via', Begeleiding: 'Help with', Bericht: 'Message', Automaat: 'Automatic', Schakel: 'Manual', 'Adviseer mij': 'Advise me', Ervaring: 'Experienced', Rijangst: 'Driving anxiety', Faalangst: 'Fear of failure', Allebei: 'Both', 'Via iemand die ik ken': 'Someone I know', 'Poster of flyer': 'Poster or flyer', Anders: 'Other' };
+    const WOORD = { Pakket: 'Package', Rijopleiding: 'Course', Rijervaring: 'Experience', Opmerking: 'Comments', Voornaam: 'First name', Achternaam: 'Last name', Naam: 'Name', Telefoon: 'Phone', Contact: 'Contact by', Gevonden: 'Found via', Begeleiding: 'Help with', Bericht: 'Message', Automaat: 'Automatic', Ervaring: 'Experienced', Rijangst: 'Driving anxiety', Faalangst: 'Fear of failure', Allebei: 'Both', 'Via iemand die ik ken': 'Someone I know', 'Poster of flyer': 'Poster or flyer', Anders: 'Other' };
     const engels = t => EN && Object.hasOwn(WOORD, t) ? WOORD[t] : t;
     const fout = t => { meld.textContent = t; meld.hidden = false; meld.focus(); };
 
@@ -127,12 +126,10 @@ document.querySelectorAll('.kaartje').forEach(k => {
   const zet = (li, x) => { const b = li.querySelector('.b'); b.className = 'b ' + x; b.textContent = x === 'N' ? '' : x; li.querySelector('.sr').textContent = WOORD[x] + ' '; };
   const letter = t => t < 0 ? 'N' : t < 3 ? 'O' : t < 8 ? 'M' : t < 15 ? 'V' : 'G', goed = o => o.x === 'V' || o.x === 'G';
   const teken = () => {
-    const les = +k.querySelector('[name=les]:checked').value, automaat = k.querySelector('[name=auto]:checked').value === 'a', alles = [];
+    const les = +k.querySelector('[name=les]:checked').value, alles = [];
     k.querySelectorAll('.fase').forEach(f => {
       const deel = [];
       f.querySelectorAll('li').forEach(li => {
-        li.hidden = automaat && 'schakel' in li.dataset; // koppelen en schakelen horen niet bij automaat
-        if (li.hidden) return;
         const x = letter(les - li.dataset.start); zet(li, x); li.classList.toggle('niet', x === 'N'); deel.push({ n: li.firstElementChild.textContent, x });
       });
       const g = deel.filter(goed).length;
