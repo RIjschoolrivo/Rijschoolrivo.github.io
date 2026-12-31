@@ -89,7 +89,7 @@ form=lambda s,x:f'<noscript><p class="meld" style="margin-bottom:24px">Dit formu
 # het proeflesformulier heeft twee stappen; script.js wisselt ertussen
 PF=form('proefles','<ol class="voortgang"><li class="nu" aria-current="step">Jouw rijles</li><li>Jouw gegevens</li></ol><div class="fstap">'
  +'<p class="h gekozen" hidden></p><input type="hidden" name="pakket" value="" data-pakketten="'+'|'.join(f'{n}={m}, {n} rijlesuren, {eur(p)}' for m,n,p in PAK)+'">'
- +radio('rijopleiding','Gewenste rijopleiding',['Automaat','Schakel'],'Kies automaat of schakel.')+radio('rijervaring','Rijervaring',['Beginner','Ervaring'],'Kies wat het beste bij je past.')
+ +radio('rijopleiding','Gewenste rijopleiding',['Automaat','Schakel','Adviseer mij'],'Kies automaat, schakel of advies.')+radio('rijervaring','Rijervaring',['Beginner','Ervaring'],'Kies wat het beste bij je past.')
  +'<div class="h"><label for="opmerking">Opmerkingen (niet verplicht)</label><textarea id="opmerking" name="opmerking"></textarea></div>'
  +'<button class="k h" type="button" data-verder>Verder</button></div><div class="fstap" hidden>'
  +veld('voornaam','Voornaam','text','given-name','Vul je voornaam in.')+veld('achternaam','Achternaam','text','family-name','Vul je achternaam in.')+veld('telefoon','Telefoonnummer','tel','tel','Vul je telefoonnummer in.')+veld('email','E-mailadres','email','email','Vul je e-mailadres in.')

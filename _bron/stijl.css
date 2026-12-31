@@ -193,3 +193,5 @@ form[data-soort=proefles]{display:block}.fstap{display:grid;grid-template-column
 .ok.af{border-top-color:var(--gr)}.ok .rond{display:block;width:64px;height:64px;border-radius:50%;background:var(--gr);margin-bottom:20px;position:relative;animation:op .3s}.ok .rond::after{content:"";position:absolute;left:18px;top:21px;width:28px;height:14px;border:solid #fff;border-width:0 0 5px 5px;transform:rotate(-48deg)}.ok h3{margin:24px 0 8px}.ok ol{list-style:decimal;padding-left:22px}.ok ol li{padding:4px 0}
 @media(max-width:700px){.kop:has(.prijsregel){padding:36px 0 32px}.fstap{gap:20px 12px}.fstap+.fstap>div:nth-child(n+3){grid-column:1/-1}.fstap+.fstap .keuze{gap:8px}.fstap+.fstap .keuze label{padding:8px 4px;gap:5px;font-size:.88rem;justify-content:center}.fstap+.fstap .keuze input{width:16px;height:16px}.kop:has(.prijsregel)+section{padding-top:32px}}
 .hero .klein{text-wrap:balance}
+/* derde keuze (Adviseer mij) over de hele breedte */
+.fstap:first-of-type .keuze label:nth-child(3){grid-column:1/-1}
