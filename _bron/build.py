@@ -43,6 +43,7 @@ FAQ=[('Hoe kan ik beginnen met rijlessen?','Vraag een proefles aan via het formu
 ('Biedt RIVO automaat- en schakelrijlessen aan?','Ja, allebei. Haal je je rijbewijs in een automaat, dan mag je alleen in een automaat rijden. Met een rijbewijs voor schakel mag je in allebei rijden.'),
 ('Hoe lang duurt een rijles?','Een lesuur is 60 minuten. We adviseren een lesafspraak van minimaal 90 minuten. Je hebt dan genoeg tijd om iets nieuws te leren, het te oefenen en de les rustig af te ronden.\nHeb je een lespakket, dan gaat er voor een lesafspraak van 90 minuten 1,5 lesuur van je pakket af.'),
 ('Kan ik in termijnen betalen?','Ja, betalen in termijnen is mogelijk bij alle rijlespakketten.'),
+ ('Kan ik tussentijds stoppen met mijn pakket?','Ja, dat kan altijd, zonder boete. Je betaalt € 70 per gevolgd lesuur en de kosten van een toets of examen dat je al hebt gedaan of dat we niet meer kosteloos kunnen annuleren. Wat je te veel hebt betaald, krijg je binnen 14 dagen terug.'),
 ('In welke plaatsen geeft RIVO rijles?','In Amsterdam, Amstelveen, Zaandam, Diemen, Landsmeer en Badhoevedorp.'),
 ('Kan ik rijlessen volgen als ik rijangst heb?','Ja. We beginnen rustig, op een plek waar jij je prettig voelt, en bouwen het stap voor stap op. Ook voor je praktijkexamen kun je kiezen voor een faalangstexamen.'),
 ('Welke rijlespakketten zijn beschikbaar?','Er zijn zes pakketten: '+', '.join(f'{m} met {n} rijlesuren voor {eur(p)}' for m,n,p in PAK)+'. Een lesuur is 60 minuten. Bij elk pakket horen het CBR-praktijkexamen en een tussentijdse toets.'),
